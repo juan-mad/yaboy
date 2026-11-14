@@ -5853,6 +5853,12 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.WriteSP((uint16(result) << 8) | uint16(Z))
 
 	case 0xE9:
+		// M2/M1
+		opcode, interrupt := gb.FetchCycle(gb.Reg.ReadHL())
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.WritePC(gb.Reg.ReadHL() + 1)
+
 	case 0xEA: // LD (nn), A
 		// M2
 		Z := uint16(gb.ReadByAddress(gb.Reg.ReadPC()))
