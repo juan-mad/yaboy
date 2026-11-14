@@ -2690,7 +2690,33 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IE = interrupt
 		gb.Reg.IncreasePC()
 
-	case 0xC0:
+	case 0xC0: // RET NZ
+		// M2
+		if !gb.Reg.ReadZeroFlag() {
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadSP())
+			gb.Reg.IncreaseSP()
+
+			// M4
+			W := gb.ReadByAddress(gb.Reg.ReadSP())
+			gb.Reg.IncreaseSP()
+
+			// M5
+			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+
+			// M6/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		} else {
+			// M3/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		}
+
 	case 0xC1: // POP BC
 		// this instruction does not do calculations that affect flags
 		Z := gb.ReadByAddress(gb.Reg.ReadSP())
@@ -2820,8 +2846,51 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IncreasePC()
 
 	case 0xC7:
-	case 0xC8:
-	case 0xC9:
+	case 0xC8: // RET Z
+		// M2
+		if gb.Reg.ReadZeroFlag() {
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadSP())
+			gb.Reg.IncreaseSP()
+
+			// M4
+			W := gb.ReadByAddress(gb.Reg.ReadSP())
+			gb.Reg.IncreaseSP()
+
+			// M5
+			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+
+			// M6/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		} else {
+			// M3/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		}
+
+	case 0xC9: // RET
+		// M2
+		Z := gb.ReadByAddress(gb.Reg.ReadSP())
+		gb.Reg.IncreaseSP()
+
+		// M3
+		W := gb.ReadByAddress(gb.Reg.ReadSP())
+		gb.Reg.IncreaseSP()
+
+		// M4
+		gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+
+		// M5/M1
+		opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.IncreasePC()
+
 	case 0xCA: // JP Z, n16
 		// absolute address is always read, even if no jump happens!
 		// M2
@@ -5965,7 +6034,33 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IncreasePC()
 
 	case 0xCF:
-	case 0xD0:
+	case 0xD0: // RET NC
+		// M2
+		if !gb.Reg.ReadCarryFlag() {
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadSP())
+			gb.Reg.IncreaseSP()
+
+			// M4
+			W := gb.ReadByAddress(gb.Reg.ReadSP())
+			gb.Reg.IncreaseSP()
+
+			// M5
+			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+
+			// M6/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		} else {
+			// M3/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		}
+
 	case 0xD1: // POP DE
 		// this instruction does not do calculations that affect flags
 		Z := gb.ReadByAddress(gb.Reg.ReadSP())
@@ -6078,8 +6173,50 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IncreasePC()
 
 	case 0xD7:
-	case 0xD8:
-	case 0xD9:
+	case 0xD8: // RET C
+		// M2
+		if gb.Reg.ReadCarryFlag() {
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadSP())
+			gb.Reg.IncreaseSP()
+
+			// M4
+			W := gb.ReadByAddress(gb.Reg.ReadSP())
+			gb.Reg.IncreaseSP()
+
+			// M5
+			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+
+			// M6/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		} else {
+			// M3/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		}
+
+	case 0xD9: // RETI
+		// M2
+		Z := gb.ReadByAddress(gb.Reg.ReadSP())
+		gb.Reg.IncreaseSP()
+		// M3
+		W := gb.ReadByAddress(gb.Reg.ReadSP())
+		gb.Reg.IncreaseSP()
+		// M4
+		gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+		gb.Reg.IME = true
+
+		// M5/M1
+		opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.IncreasePC()
+
 	case 0xDA: // JP C, n16
 		// absolute address is always read, even if no jump happens!
 		// M2

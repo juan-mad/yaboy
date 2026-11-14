@@ -1,14 +1,15 @@
 package gameboy
 
 type CPURegisters struct {
-	AF uint16
-	BC uint16
-	DE uint16
-	HL uint16
-	SP uint16
-	PC uint16
-	IR uint8 // Instruction Register
-	IE uint8 // Interrupt Enable
+	AF  uint16
+	BC  uint16
+	DE  uint16
+	HL  uint16
+	SP  uint16
+	PC  uint16
+	IR  uint8 // Instruction Register
+	IE  uint8 // Interrupt Enable
+	IME bool
 }
 
 func (r CPURegisters) ReadA() byte {
