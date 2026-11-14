@@ -12,7 +12,7 @@ func (gb GameBoy) ReadByAddress(addr uint16) byte {
 	return gb.RAM[addr]
 }
 
-func (gb *GameBoy) WriteOnAddress(value byte, addr uint16) {
+func (gb *GameBoy) WriteOnAddress(value uint8, addr uint16) {
 	gb.RAM[addr] = value
 }
 
@@ -2845,7 +2845,24 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IE = interrupt
 		gb.Reg.IncreasePC()
 
-	case 0xC7:
+	case 0xC7: // RST 0x00
+		// M2
+		gb.Reg.DecreaseSP()
+
+		// M3
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()>>8), gb.Reg.ReadSP())
+		gb.Reg.DecreaseSP()
+
+		// M4
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
+		gb.Reg.WritePC(0x0000)
+
+		// M5/M1
+		opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.IncreasePC()
+
 	case 0xC8: // RET Z
 		// M2
 		if gb.Reg.ReadZeroFlag() {
@@ -6033,7 +6050,24 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IE = interrupt
 		gb.Reg.IncreasePC()
 
-	case 0xCF:
+	case 0xCF: // RST 0x08
+		// M2
+		gb.Reg.DecreaseSP()
+
+		// M3
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()>>8), gb.Reg.ReadSP())
+		gb.Reg.DecreaseSP()
+
+		// M4
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
+		gb.Reg.WritePC(0x0008)
+
+		// M5/M1
+		opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.IncreasePC()
+
 	case 0xD0: // RET NC
 		// M2
 		if !gb.Reg.ReadCarryFlag() {
@@ -6172,7 +6206,24 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IE = interrupt
 		gb.Reg.IncreasePC()
 
-	case 0xD7:
+	case 0xD7: // RST 0x10
+		// M2
+		gb.Reg.DecreaseSP()
+
+		// M3
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()>>8), gb.Reg.ReadSP())
+		gb.Reg.DecreaseSP()
+
+		// M4
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
+		gb.Reg.WritePC(0x0010)
+
+		// M5/M1
+		opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.IncreasePC()
+
 	case 0xD8: // RET C
 		// M2
 		if gb.Reg.ReadCarryFlag() {
@@ -6297,7 +6348,24 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IE = interrupt
 		gb.Reg.IncreasePC()
 
-	case 0xDF:
+	case 0xDF: // RST 0x18
+		// M2
+		gb.Reg.DecreaseSP()
+
+		// M3
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()>>8), gb.Reg.ReadSP())
+		gb.Reg.DecreaseSP()
+
+		// M4
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
+		gb.Reg.WritePC(0x0018)
+
+		// M5/M1
+		opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.IncreasePC()
+
 	case 0xE0: // LDH (n), A
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
@@ -6375,7 +6443,24 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IE = interrupt
 		gb.Reg.IncreasePC()
 
-	case 0xE7:
+	case 0xE7: // RST 0x20
+		// M2
+		gb.Reg.DecreaseSP()
+
+		// M3
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()>>8), gb.Reg.ReadSP())
+		gb.Reg.DecreaseSP()
+
+		// M4
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
+		gb.Reg.WritePC(0x0020)
+
+		// M5/M1
+		opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.IncreasePC()
+
 	case 0xE8: // ADD SP, e
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
@@ -6455,6 +6540,23 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IE = interrupt
 		gb.Reg.IncreasePC()
 	case 0xEF:
+		// M2
+		gb.Reg.DecreaseSP()
+
+		// M3
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()>>8), gb.Reg.ReadSP())
+		gb.Reg.DecreaseSP()
+
+		// M4
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
+		gb.Reg.WritePC(0x0028)
+
+		// M5/M1
+		opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.IncreasePC()
+
 	case 0xF0: // LDH A, [C]
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
@@ -6535,7 +6637,24 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IE = interrupt
 		gb.Reg.IncreasePC()
 
-	case 0xF7:
+	case 0xF7: // RST 0x30
+		// M2
+		gb.Reg.DecreaseSP()
+
+		// M3
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()>>8), gb.Reg.ReadSP())
+		gb.Reg.DecreaseSP()
+
+		// M4
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
+		gb.Reg.WritePC(0x0030)
+
+		// M5/M1
+		opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.IncreasePC()
+
 	case 0xF8: // LD HL, SP+e
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
@@ -6615,7 +6734,23 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IE = interrupt
 		gb.Reg.IncreasePC()
 
-	case 0xFF:
+	case 0xFF: // RST 0x38
+		// M2
+		gb.Reg.DecreaseSP()
+
+		// M3
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()>>8), gb.Reg.ReadSP())
+		gb.Reg.DecreaseSP()
+
+		// M4
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
+		gb.Reg.WritePC(0x0038)
+
+		// M5/M1
+		opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.IncreasePC()
 
 	}
 
