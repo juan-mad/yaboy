@@ -132,6 +132,35 @@ func TestBit(a, position uint8) bool {
 	return ((a >> position) & 0b1) == 0
 }
 
+// ClearBit returns the provided byte with its position-th bit set to 0.
+func ClearBit(a, position uint8) uint8 {
+	switch position {
+	case 0:
+		return a & 0b11111110
+	case 1:
+		return a & 0b11111101
+	case 2:
+		return a & 0b11111010
+	case 3:
+		return a & 0b11110111
+	case 4:
+		return a & 0b11101111
+	case 5:
+		return a & 0b11011111
+	case 6:
+		return a & 0b10111111
+	case 7:
+		return a & 0b01111111
+	default:
+		panic("not valid bit position!")
+	}
+}
+
+// SetBit returns the provided byte with its position-th bit set to 1.
+func SetBit(a, position uint8) uint8 {
+	return a | (0b1 << position)
+}
+
 func (gb *GameBoy) ExecuteInstruction() {
 	if !gb.Started {
 		// Only fetch cycle
@@ -4346,133 +4375,1252 @@ func (gb *GameBoy) ExecuteInstruction() {
 			gb.Reg.IncreasePC()
 
 		case 0x80: // RES 0, B
+			// M3/M1
+			gb.Reg.WriteB(ClearBit(gb.Reg.ReadB(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x81: // RES 0, C
+			// M3/M1
+			gb.Reg.WriteC(ClearBit(gb.Reg.ReadC(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x82: // RES 0, D
+			// M3/M1
+			gb.Reg.WriteD(ClearBit(gb.Reg.ReadD(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x83: // RES 0, E
+			// M3/M1
+			gb.Reg.WriteE(ClearBit(gb.Reg.ReadE(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x84: // RES 0, H
+			// M3/M1
+			gb.Reg.WriteH(ClearBit(gb.Reg.ReadH(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x85: // RES 0, L
+			// M3/M1
+			gb.Reg.WriteL(ClearBit(gb.Reg.ReadL(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x86: // RES 0, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = ClearBit(Z, 0)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0x87: // RES 0, A
+			// M3/M1
+			gb.Reg.WriteA(ClearBit(gb.Reg.ReadA(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x88: // RES 1, B
+			// M3/M1
+			gb.Reg.WriteB(ClearBit(gb.Reg.ReadB(), 1))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x89: // RES 1, C
+			// M3/M1
+			gb.Reg.WriteC(ClearBit(gb.Reg.ReadC(), 1))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x8A: // RES 1, D
+			// M3/M1
+			gb.Reg.WriteD(ClearBit(gb.Reg.ReadD(), 1))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x8B: // RES 1, E
+			// M3/M1
+			gb.Reg.WriteE(ClearBit(gb.Reg.ReadE(), 1))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x8C: // RES 1, H
+			// M3/M1
+			gb.Reg.WriteH(ClearBit(gb.Reg.ReadH(), 1))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x8D: // RES 1, L
+			// M3/M1
+			gb.Reg.WriteL(ClearBit(gb.Reg.ReadL(), 1))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x8E: // RES 1, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = ClearBit(Z, 1)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0x8F: // RES 1, A
+			// M3/M1
+			gb.Reg.WriteA(ClearBit(gb.Reg.ReadA(), 1))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x90: // RES 2, B
+			// M3/M1
+			gb.Reg.WriteB(ClearBit(gb.Reg.ReadB(), 2))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x91: // RES 2, C
+			// M3/M1
+			gb.Reg.WriteC(ClearBit(gb.Reg.ReadC(), 2))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x92: // RES 2, D
+			// M3/M1
+			gb.Reg.WriteD(ClearBit(gb.Reg.ReadD(), 2))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x93: // RES 2, E
+			// M3/M1
+			gb.Reg.WriteE(ClearBit(gb.Reg.ReadE(), 2))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x94: // RES 2, H
+			// M3/M1
+			gb.Reg.WriteH(ClearBit(gb.Reg.ReadH(), 2))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x95: // RES 2, L
+			// M3/M1
+			gb.Reg.WriteL(ClearBit(gb.Reg.ReadL(), 2))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x96: // RES 2, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = ClearBit(Z, 2)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0x97: // RES 2, A
+			// M3/M1
+			gb.Reg.WriteA(ClearBit(gb.Reg.ReadA(), 2))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x98: // RES 3, B
+			// M3/M1
+			gb.Reg.WriteB(ClearBit(gb.Reg.ReadB(), 3))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x99: // RES 3, C
+			// M3/M1
+			gb.Reg.WriteC(ClearBit(gb.Reg.ReadC(), 3))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x9A: // RES 3, D
+			// M3/M1
+			gb.Reg.WriteD(ClearBit(gb.Reg.ReadD(), 3))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x9B: // RES 3, E
+			// M3/M1
+			gb.Reg.WriteE(ClearBit(gb.Reg.ReadE(), 3))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x9C: // RES 3, H
+			// M3/M1
+			gb.Reg.WriteH(ClearBit(gb.Reg.ReadH(), 3))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x9D: // RES 3, L
+			// M3/M1
+			gb.Reg.WriteL(ClearBit(gb.Reg.ReadL(), 3))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x9E: // RES 3, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = ClearBit(Z, 3)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0x9F: // RES 3, A
+			// M3/M1
+			gb.Reg.WriteA(ClearBit(gb.Reg.ReadA(), 3))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xA0: // RES 4, B
+			// M3/M1
+			gb.Reg.WriteB(ClearBit(gb.Reg.ReadB(), 4))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xA1: // RES 4, C
+			// M3/M1
+			gb.Reg.WriteC(ClearBit(gb.Reg.ReadC(), 4))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xA2: // RES 4, D
+			// M3/M1
+			gb.Reg.WriteD(ClearBit(gb.Reg.ReadD(), 4))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xA3: // RES 4, E
+			// M3/M1
+			gb.Reg.WriteE(ClearBit(gb.Reg.ReadE(), 4))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xA4: // RES 4, H
+			// M3/M1
+			gb.Reg.WriteH(ClearBit(gb.Reg.ReadH(), 4))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xA5: // RES 4, L
+			// M3/M1
+			gb.Reg.WriteL(ClearBit(gb.Reg.ReadL(), 4))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xA6: // RES 4, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = ClearBit(Z, 4)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0xA7: // RES 4, A
+			// M3/M1
+			gb.Reg.WriteA(ClearBit(gb.Reg.ReadA(), 4))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xA8: // RES 5, B
+			// M3/M1
+			gb.Reg.WriteB(ClearBit(gb.Reg.ReadB(), 5))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xA9: // RES 5, C
+			// M3/M1
+			gb.Reg.WriteC(ClearBit(gb.Reg.ReadC(), 5))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xAA: // RES 5, D
+			// M3/M1
+			gb.Reg.WriteD(ClearBit(gb.Reg.ReadD(), 5))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xAB: // RES 5, E
+			// M3/M1
+			gb.Reg.WriteE(ClearBit(gb.Reg.ReadE(), 6))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xAC: // RES 5, H
+			// M3/M1
+			gb.Reg.WriteH(ClearBit(gb.Reg.ReadH(), 5))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xAD: // RES 5, L
+			// M3/M1
+			gb.Reg.WriteL(ClearBit(gb.Reg.ReadL(), 5))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xAE: // RES 5, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = ClearBit(Z, 5)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0xAF: // RES 5, A
+			// M3/M1
+			gb.Reg.WriteA(ClearBit(gb.Reg.ReadA(), 5))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xB0: // RES 6, B
+			// M3/M1
+			gb.Reg.WriteB(ClearBit(gb.Reg.ReadB(), 6))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xB1: // RES 6, C
+			// M3/M1
+			gb.Reg.WriteC(ClearBit(gb.Reg.ReadC(), 6))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xB2: // RES 6, D
+			// M3/M1
+			gb.Reg.WriteD(ClearBit(gb.Reg.ReadD(), 6))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xB3: // RES 6, E
+			// M3/M1
+			gb.Reg.WriteE(ClearBit(gb.Reg.ReadE(), 6))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xB4: // RES 6, H
+			// M3/M1
+			gb.Reg.WriteH(ClearBit(gb.Reg.ReadH(), 6))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xB5: // RES 6, L
+			// M3/M1
+			gb.Reg.WriteL(ClearBit(gb.Reg.ReadL(), 6))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xB6: // RES 6, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = ClearBit(Z, 6)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0xB7: // RES 6, A
+			// M3/M1
+			gb.Reg.WriteA(ClearBit(gb.Reg.ReadA(), 6))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xB8: // RES 7, B
+			// M3/M1
+			gb.Reg.WriteB(ClearBit(gb.Reg.ReadB(), 7))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xB9: // RES 7, C
+			// M3/M1
+			gb.Reg.WriteC(ClearBit(gb.Reg.ReadC(), 7))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xBA: // RES 7, D
+			// M3/M1
+			gb.Reg.WriteD(ClearBit(gb.Reg.ReadD(), 7))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xBB: // RES 7, E
+			// M3/M1
+			gb.Reg.WriteE(ClearBit(gb.Reg.ReadE(), 7))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xBC: // RES 7, H
+			// M3/M1
+			gb.Reg.WriteH(ClearBit(gb.Reg.ReadH(), 7))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xBD: // RES 7, L
+			// M3/M1
+			gb.Reg.WriteL(ClearBit(gb.Reg.ReadL(), 7))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xBE: // RES 7, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = ClearBit(Z, 7)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0xBF: // RES 7, A
+			// M3/M1
+			gb.Reg.WriteA(ClearBit(gb.Reg.ReadA(), 7))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xC0: // SET 0, B
+			// M3/M1
+			gb.Reg.WriteB(SetBit(gb.Reg.ReadB(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xC1: // SET 0, C
+			// M3/M1
+			gb.Reg.WriteC(SetBit(gb.Reg.ReadC(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xC2: // SET 0, D
+			// M3/M1
+			gb.Reg.WriteD(SetBit(gb.Reg.ReadD(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xC3: // SET 0, E
+			// M3/M1
+			gb.Reg.WriteE(SetBit(gb.Reg.ReadE(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xC4: // SET 0, H
+			// M3/M1
+			gb.Reg.WriteH(SetBit(gb.Reg.ReadH(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xC5: // SET 0, L
+			// M3/M1
+			gb.Reg.WriteL(SetBit(gb.Reg.ReadL(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xC6: // SET 0, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = SetBit(Z, 0)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0xC7: // SET 0, A
+			// M3/M1
+			gb.Reg.WriteA(SetBit(gb.Reg.ReadA(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xC8: // SET 1, B
+			// M3/M1
+			gb.Reg.WriteB(SetBit(gb.Reg.ReadB(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xC9: // SET 1, C
+			// M3/M1
+			gb.Reg.WriteC(SetBit(gb.Reg.ReadC(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xCA: // SET 1, D
+			// M3/M1
+			gb.Reg.WriteD(SetBit(gb.Reg.ReadD(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xCB: // SET 1, E
+			// M3/M1
+			gb.Reg.WriteE(SetBit(gb.Reg.ReadE(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xCC: // SET 1, H
+			// M3/M1
+			gb.Reg.WriteH(SetBit(gb.Reg.ReadH(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xCD: // SET 1, L
+			// M3/M1
+			gb.Reg.WriteL(SetBit(gb.Reg.ReadL(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xCE: // SET 1, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = SetBit(Z, 1)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0xCF: // SET 1, A
+			// M3/M1
+			gb.Reg.WriteA(SetBit(gb.Reg.ReadA(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xD0: // SET 2, B
+			// M3/M1
+			gb.Reg.WriteB(SetBit(gb.Reg.ReadB(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xD1: // SET 2, C
+			// M3/M1
+			gb.Reg.WriteC(SetBit(gb.Reg.ReadC(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xD2: // SET 2, D
+			// M3/M1
+			gb.Reg.WriteD(SetBit(gb.Reg.ReadD(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xD3: // SET 2, E
+			// M3/M1
+			gb.Reg.WriteE(SetBit(gb.Reg.ReadE(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xD4: // SET 2, H
+			// M3/M1
+			gb.Reg.WriteH(SetBit(gb.Reg.ReadH(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xD5: // SET 2, L
+			// M3/M1
+			gb.Reg.WriteL(SetBit(gb.Reg.ReadL(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xD6: // SET 2, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = SetBit(Z, 2)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0xD7: // SET 2, A
+			// M3/M1
+			gb.Reg.WriteA(SetBit(gb.Reg.ReadA(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xD8: // SET 3, B
+			// M3/M1
+			gb.Reg.WriteB(SetBit(gb.Reg.ReadB(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xD9: // SET 3, C
+			// M3/M1
+			gb.Reg.WriteC(SetBit(gb.Reg.ReadC(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xDA: // SET 3, D
+			// M3/M1
+			gb.Reg.WriteD(SetBit(gb.Reg.ReadD(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xDB: // SET 3, E
+			// M3/M1
+			gb.Reg.WriteE(SetBit(gb.Reg.ReadE(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xDC: // SET 3, H
+			// M3/M1
+			gb.Reg.WriteH(SetBit(gb.Reg.ReadH(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xDD: // SET 3, L
+			// M3/M1
+			gb.Reg.WriteL(SetBit(gb.Reg.ReadL(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xDE: // SET 3, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = SetBit(Z, 3)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0xDF: // SET 3, A
+			// M3/M1
+			gb.Reg.WriteA(SetBit(gb.Reg.ReadA(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xE0: // SET 4, B
+			// M3/M1
+			gb.Reg.WriteB(SetBit(gb.Reg.ReadB(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xE1: // SET 4, C
+			// M3/M1
+			gb.Reg.WriteC(SetBit(gb.Reg.ReadC(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xE2: // SET 4, D
+			// M3/M1
+			gb.Reg.WriteD(SetBit(gb.Reg.ReadD(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xE3: // SET 4, E
+			// M3/M1
+			gb.Reg.WriteE(SetBit(gb.Reg.ReadE(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xE4: // SET 4, H
+			// M3/M1
+			gb.Reg.WriteH(SetBit(gb.Reg.ReadH(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xE5: // SET 4, L
+			// M3/M1
+			gb.Reg.WriteL(SetBit(gb.Reg.ReadL(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xE6: // SET 4, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = SetBit(Z, 4)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0xE7: // SET 4, A
+			// M3/M1
+			gb.Reg.WriteA(SetBit(gb.Reg.ReadA(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xE8: // SET 5, B
+			// M3/M1
+			gb.Reg.WriteB(SetBit(gb.Reg.ReadB(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xE9: // SET 5, C
+			// M3/M1
+			gb.Reg.WriteC(SetBit(gb.Reg.ReadC(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xEA: // SET 5, D
+			// M3/M1
+			gb.Reg.WriteD(SetBit(gb.Reg.ReadD(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xEB: // SET 5, E
+			// M3/M1
+			gb.Reg.WriteE(SetBit(gb.Reg.ReadE(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xEC: // SET 5, H
+			// M3/M1
+			gb.Reg.WriteH(SetBit(gb.Reg.ReadH(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xED: // SET 5, L
+			// M3/M1
+			gb.Reg.WriteL(SetBit(gb.Reg.ReadL(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xEE: // SET 5, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = SetBit(Z, 5)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0xEF: // SET 5, A
+			// M3/M1
+			gb.Reg.WriteA(SetBit(gb.Reg.ReadA(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xF0: // SET 6, B
+			// M3/M1
+			gb.Reg.WriteB(SetBit(gb.Reg.ReadB(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xF1: // SET 6, C
+			// M3/M1
+			gb.Reg.WriteC(SetBit(gb.Reg.ReadC(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xF2: // SET 6, D
+			// M3/M1
+			gb.Reg.WriteD(SetBit(gb.Reg.ReadD(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xF3: // SET 6, E
+			// M3/M1
+			gb.Reg.WriteE(SetBit(gb.Reg.ReadE(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xF4: // SET 6, H
+			// M3/M1
+			gb.Reg.WriteH(SetBit(gb.Reg.ReadH(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xF5: // SET 6, L
+			// M3/M1
+			gb.Reg.WriteL(SetBit(gb.Reg.ReadL(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xF6: // SET 6, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = SetBit(Z, 6)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0xF7: // SET 6, A
+			// M3/M1
+			gb.Reg.WriteA(SetBit(gb.Reg.ReadA(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xF8: // SET 7, B
+			// M3/M1
+			gb.Reg.WriteB(SetBit(gb.Reg.ReadB(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xF9: // SET 7, C
+			// M3/M1
+			gb.Reg.WriteC(SetBit(gb.Reg.ReadC(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xFA: // SET 7, D
+			// M3/M1
+			gb.Reg.WriteD(SetBit(gb.Reg.ReadD(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xFB: // SET 7, E
+			// M3/M1
+			gb.Reg.WriteE(SetBit(gb.Reg.ReadE(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xFC: // SET 7, H
+			// M3/M1
+			gb.Reg.WriteH(SetBit(gb.Reg.ReadH(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xFD: // SET 7, L
+			// M3/M1
+			gb.Reg.WriteL(SetBit(gb.Reg.ReadL(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0xFE: // SET 7, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4
+			Z = SetBit(Z, 7)
+
+			// M5/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
+			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
+
 		case 0xFF: // SET 7, A
+			// M3/M1
+			gb.Reg.WriteA(SetBit(gb.Reg.ReadA(), 0))
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
 
 		}
 
