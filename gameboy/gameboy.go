@@ -2751,7 +2751,39 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IE = interrupt
 		gb.Reg.IncreasePC()
 
-	case 0xC4:
+	case 0xC4: // CALL NZ, n16
+		// M2
+		Z := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		// M3
+		W := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		if !gb.Reg.ReadZeroFlag() {
+			// M4
+			gb.Reg.DecreaseSP()
+
+			// M5
+			gb.WriteOnAddress(uint8(gb.Reg.ReadPC()>>8), gb.Reg.ReadSP())
+			gb.Reg.DecreaseSP()
+
+			// M6
+			gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
+			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+
+			// M7/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		} else {
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		}
+
 	case 0xC5: // PUSH BC
 		// M2
 		gb.Reg.DecreaseSP()
@@ -5855,8 +5887,65 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		}
 
-	case 0xCC:
-	case 0xCD:
+	case 0xCC: // CALL Z, n16
+		// M2
+		Z := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		// M3
+		W := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		if gb.Reg.ReadZeroFlag() {
+			// M4
+			gb.Reg.DecreaseSP()
+
+			// M5
+			gb.WriteOnAddress(uint8(gb.Reg.ReadPC()>>8), gb.Reg.ReadSP())
+			gb.Reg.DecreaseSP()
+
+			// M6
+			gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
+			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+
+			// M7/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		} else {
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		}
+
+	case 0xCD: // CALL n16
+		// M2
+		Z := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		// M3
+		W := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		// M4
+		gb.Reg.DecreaseSP()
+
+		// M5
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()>>8), gb.Reg.ReadSP())
+		gb.Reg.DecreaseSP()
+
+		// M6
+		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
+		gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+
+		// M7/M1
+		opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.IncreasePC()
+
 	case 0xCE: // ADC A, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
@@ -5920,7 +6009,39 @@ func (gb *GameBoy) ExecuteInstruction() {
 		}
 
 	case 0xD3:
-	case 0xD4:
+	case 0xD4: // CALL NC, n16
+		// M2
+		Z := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		// M3
+		W := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		if !gb.Reg.ReadCarryFlag() {
+			// M4
+			gb.Reg.DecreaseSP()
+
+			// M5
+			gb.WriteOnAddress(uint8(gb.Reg.ReadPC()>>8), gb.Reg.ReadSP())
+			gb.Reg.DecreaseSP()
+
+			// M6
+			gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
+			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+
+			// M7/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		} else {
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		}
+
 	case 0xD5: // PUSH DE
 		// M2
 		gb.Reg.DecreaseSP()
@@ -5988,6 +6109,38 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 	case 0xDB:
 	case 0xDC:
+		// M2
+		Z := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		// M3
+		W := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		if gb.Reg.ReadCarryFlag() {
+			// M4
+			gb.Reg.DecreaseSP()
+
+			// M5
+			gb.WriteOnAddress(uint8(gb.Reg.ReadPC()>>8), gb.Reg.ReadSP())
+			gb.Reg.DecreaseSP()
+
+			// M6
+			gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
+			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+
+			// M7/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		} else {
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		}
+
 	case 0xDD:
 	case 0xDE: // SBC A, n8
 		// M2
