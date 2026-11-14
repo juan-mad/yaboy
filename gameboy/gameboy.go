@@ -126,6 +126,12 @@ func SwapNibbles(a uint8) uint8 {
 	return (a >> 4) | ((a & 0xF) << 4)
 }
 
+// TestBit checks whether the bit of a in the position-th place is zero. Returns true if
+// it is, returns false if it is not.
+func TestBit(a, position uint8) bool {
+	return ((a >> position) & 0b1) == 0
+}
+
 func (gb *GameBoy) ExecuteInstruction() {
 	if !gb.Started {
 		// Only fetch cycle
@@ -3612,69 +3618,733 @@ func (gb *GameBoy) ExecuteInstruction() {
 			gb.Reg.WriteA(result)
 
 		case 0x40: // BIT 0, B
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadB(), 0))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x41: // BIT 0, C
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadC(), 0))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x42: // BIT 0, D
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 0))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x43: // BIT 0, E
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadE(), 0))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x44: // BIT 0, H
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadH(), 0))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x45: // BIT 0, L
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 0))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x46: // BIT 0, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4/M1
+			gb.Reg.SetZeroFlag(TestBit(Z, 0))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x47: // BIT 0, A
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadA(), 0))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x48: // BIT 1, B
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadB(), 1))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x49: // BIT 1, C
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadC(), 1))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x4A: // BIT 1, D
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 1))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x4B: // BIT 1, E
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadE(), 1))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x4C: // BIT 1, H
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadH(), 1))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x4D: // BIT 1, L
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 1))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x4E: // BIT 1, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4/M1
+			gb.Reg.SetZeroFlag(TestBit(Z, 1))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x4F: // BIT 1, A
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadA(), 1))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x50: // BIT 2, B
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadB(), 2))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x51: // BIT 2, C
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadC(), 2))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x52: // BIT 2, D
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 2))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x53: // BIT 2, E
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadE(), 2))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x54: // BIT 2, H
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadH(), 2))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x55: // BIT 2, L
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 2))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x56: // BIT 2, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4/M1
+			gb.Reg.SetZeroFlag(TestBit(Z, 2))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x57: // BIT 2, A
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadA(), 2))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x58: // BIT 3, B
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadB(), 3))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x59: // BIT 3, C
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadC(), 3))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x5A: // BIT 3, D
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 3))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x5B: // BIT 3, E
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadE(), 3))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x5C: // BIT 3, H
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadH(), 3))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x5D: // BIT 3, L
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 3))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x5E: // BIT 3, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4/M1
+			gb.Reg.SetZeroFlag(TestBit(Z, 3))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x5F: // BIT 3, A
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadA(), 3))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x60: // BIT 4, B
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadB(), 4))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x61: // BIT 4, C
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadC(), 4))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x62: // BIT 4, D
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 4))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x63: // BIT 4, E
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadE(), 4))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x64: // BIT 4, H
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadH(), 4))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x65: // BIT 4, L
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 4))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x66: // BIT 4, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4/M1
+			gb.Reg.SetZeroFlag(TestBit(Z, 4))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x67: // BIT 4, A
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadA(), 4))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x68: // BIT 5, B
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadB(), 5))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x69: // BIT 5, C
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadC(), 5))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x6A: // BIT 5, D
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 5))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x6B: // BIT 5, E
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadE(), 5))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x6C: // BIT 5, H
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadH(), 5))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x6D: // BIT 5, L
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 5))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x6E: // BIT 5, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4/M1
+			gb.Reg.SetZeroFlag(TestBit(Z, 5))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x6F: // BIT 5, A
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadA(), 5))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x70: // BIT 6, B
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadB(), 6))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x71: // BIT 6, C
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadC(), 6))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x72: // BIT 6, D
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 6))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x73: // BIT 6, E
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadE(), 6))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x74: // BIT 6, H
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadH(), 6))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x75: // BIT 6, L
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 6))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x76: // BIT 6, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4/M1
+			gb.Reg.SetZeroFlag(TestBit(Z, 6))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x77: // BIT 6, A
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadA(), 6))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x78: // BIT 7, B
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadB(), 7))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x79: // BIT 7, C
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadC(), 7))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x7A: // BIT 7, D
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 7))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x7B: // BIT 7, E
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadE(), 7))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x7C: // BIT 7, H
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadH(), 7))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x7D: // BIT 7, L
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadD(), 7))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x7E: // BIT 7, [HL]
+			// M3
+			Z := gb.ReadByAddress(gb.Reg.ReadHL())
+
+			// M4/M1
+			gb.Reg.SetZeroFlag(TestBit(Z, 7))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x7F: // BIT 7, A
+			// M3/M1
+			gb.Reg.SetZeroFlag(TestBit(gb.Reg.ReadA(), 7))
+			gb.Reg.SetSubstractionFlag(false)
+			gb.Reg.SetHalfCarryFlag(true)
+
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+
 		case 0x80: // RES 0, B
 		case 0x81: // RES 0, C
 		case 0x82: // RES 0, D
