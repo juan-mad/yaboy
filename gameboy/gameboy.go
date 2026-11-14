@@ -2545,7 +2545,24 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.WriteBC((uint16(W) << 8) | uint16(Z))
 
 	case 0xC2:
-	case 0xC3:
+	case 0xC3: // JP n16
+		// M2
+		Z := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		// M3
+		W := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		// M4
+		gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+
+		// M5/M1
+		opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.IncreasePC()
+
 	case 0xC4:
 	case 0xC5: // PUSH BC
 		// M2
