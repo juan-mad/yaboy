@@ -487,8 +487,34 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		gb.Reg.WriteA(result)
 
-	case 0x18:
-		return
+	case 0x18: // JR e
+		// M2
+		Z := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		// M3
+		Z_sign := (Z >> 7) == 0b1
+
+		result, _, carry := AddUnsigned8(Z, uint8(gb.Reg.ReadPC()&0xFF))
+		Z = result
+
+		var adj uint8
+		if carry && !Z_sign {
+			adj = 1
+		} else if !carry && Z_sign {
+			adj = 0xFF
+		} else {
+			adj = 0
+		}
+		W := uint8(gb.Reg.ReadPC()>>8) + adj
+
+		// M4/M1
+		target := uint16(W)<<8 | uint16(Z)
+		opcode, interrupt := gb.FetchCycle(target)
+		gb.Reg.IR = opcode
+		gb.Reg.IE = interrupt
+		gb.Reg.WritePC(target + 1)
+
 	case 0x19: // ADD HL, DE
 		// M2
 		result, halfCarry, carry := AddUnsigned8(gb.Reg.ReadL(), gb.Reg.ReadE())
@@ -588,8 +614,42 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		gb.Reg.WriteA(result)
 
-	case 0x20:
-		return
+	case 0x20: // JR NZ, e8
+		// M2
+		Z := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		if !gb.Reg.ReadZeroFlag() {
+			// M3
+			Z_sign := (Z >> 7) == 0b1
+
+			result, _, carry := AddUnsigned8(Z, uint8(gb.Reg.ReadPC()&0xFF))
+			Z = result
+
+			var adj uint8
+			if carry && !Z_sign {
+				adj = 1
+			} else if !carry && Z_sign {
+				adj = 0xFF
+			} else {
+				adj = 0
+			}
+			W := uint8(gb.Reg.ReadPC()>>8) + adj
+
+			// M4/M1
+			target := uint16(W)<<8 | uint16(Z)
+			opcode, interrupt := gb.FetchCycle(target)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.WritePC(target + 1)
+		} else {
+			// M3/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		}
+
 	case 0x21: // LD HL, n16
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
@@ -701,8 +761,42 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		gb.Reg.WriteA(result)
 
-	case 0x28:
-		return
+	case 0x28: // JR Z, e8
+		// M2
+		Z := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		if gb.Reg.ReadZeroFlag() {
+			// M3
+			Z_sign := (Z >> 7) == 0b1
+
+			result, _, carry := AddUnsigned8(Z, uint8(gb.Reg.ReadPC()&0xFF))
+			Z = result
+
+			var adj uint8
+			if carry && !Z_sign {
+				adj = 1
+			} else if !carry && Z_sign {
+				adj = 0xFF
+			} else {
+				adj = 0
+			}
+			W := uint8(gb.Reg.ReadPC()>>8) + adj
+
+			// M4/M1
+			target := uint16(W)<<8 | uint16(Z)
+			opcode, interrupt := gb.FetchCycle(target)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.WritePC(target + 1)
+		} else {
+			// M3/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		}
+
 	case 0x29: // ADD HL, HL
 		// M2
 		result, halfCarry, carry := AddUnsigned8(gb.Reg.ReadL(), gb.Reg.ReadL())
@@ -797,8 +891,42 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IE = interrupt
 		gb.Reg.IncreasePC()
 
-	case 0x30:
-		return
+	case 0x30: // JR NC, e8
+		// M2
+		Z := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		if !gb.Reg.ReadCarryFlag() {
+			// M3
+			Z_sign := (Z >> 7) == 0b1
+
+			result, _, carry := AddUnsigned8(Z, uint8(gb.Reg.ReadPC()&0xFF))
+			Z = result
+
+			var adj uint8
+			if carry && !Z_sign {
+				adj = 1
+			} else if !carry && Z_sign {
+				adj = 0xFF
+			} else {
+				adj = 0
+			}
+			W := uint8(gb.Reg.ReadPC()>>8) + adj
+
+			// M4/M1
+			target := uint16(W)<<8 | uint16(Z)
+			opcode, interrupt := gb.FetchCycle(target)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.WritePC(target + 1)
+		} else {
+			// M3/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		}
+
 	case 0x31: // LD SP, n16
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
@@ -894,8 +1022,42 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IE = interrupt
 		gb.Reg.IncreasePC()
 
-	case 0x38:
-		return
+	case 0x38: // JR C, e8
+		// M2
+		Z := gb.ReadByAddress(gb.Reg.ReadPC())
+		gb.Reg.IncreasePC()
+
+		if gb.Reg.ReadCarryFlag() {
+			// M3
+			Z_sign := (Z >> 7) == 0b1
+
+			result, _, carry := AddUnsigned8(Z, uint8(gb.Reg.ReadPC()&0xFF))
+			Z = result
+
+			var adj uint8
+			if carry && !Z_sign {
+				adj = 1
+			} else if !carry && Z_sign {
+				adj = 0xFF
+			} else {
+				adj = 0
+			}
+			W := uint8(gb.Reg.ReadPC()>>8) + adj
+
+			// M4/M1
+			target := uint16(W)<<8 | uint16(Z)
+			opcode, interrupt := gb.FetchCycle(target)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.WritePC(target + 1)
+		} else {
+			// M3/M1
+			opcode, interrupt := gb.FetchCycle(gb.Reg.PC)
+			gb.Reg.IR = opcode
+			gb.Reg.IE = interrupt
+			gb.Reg.IncreasePC()
+		}
+
 	case 0x39: // ADD HL, SP
 		// M2
 		sp_value := gb.Reg.ReadSP()
