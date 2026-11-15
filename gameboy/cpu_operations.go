@@ -8,8 +8,7 @@ type CPURegisters struct {
 	SP  uint16
 	PC  uint16
 	IR  uint8 // Instruction Register
-	IE  uint8 // Interrupt Enable
-	IME bool
+	IME bool  // Interrupt Master Enable
 }
 
 func (r CPURegisters) ReadA() byte {
@@ -114,6 +113,10 @@ func (r CPURegisters) ReadPC() uint16 {
 
 func (r *CPURegisters) IncreasePC() {
 	r.PC = r.PC + 1
+}
+
+func (r *CPURegisters) DecreasePC() {
+	r.PC = r.PC - 1
 }
 
 func (r *CPURegisters) WritePC(bb uint16) {
