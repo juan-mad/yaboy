@@ -2,3 +2,5 @@ testroms/*
 bootroms/*
 Documentation/*
 play/*
+*.pdf
+*.ods
