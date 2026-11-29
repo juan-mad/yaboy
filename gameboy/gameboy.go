@@ -8,6 +8,11 @@ type GameBoy struct {
 	Started              bool
 	IMEEnablePending     bool
 	InvalidOpcodeReached bool
+	Timer                Timer
+}
+
+func (gb GameBoy) TickMCycle() {
+	gb.Timer.tickMCycle()
 }
 
 func (gb GameBoy) ReadByAddress(addr uint16) byte {

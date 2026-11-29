@@ -140,5 +140,3 @@ func ClearBit(a, position uint8) uint8 {
 func SetBit(a, position uint8) uint8 {
 	return a | (0b1 << position)
 }
-
-
