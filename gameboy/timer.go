@@ -1,9 +1,10 @@
 package gameboy
 
 type Timer struct {
-	counter uint64
+	systemClock uint64
 }
 
+// Adds to the internal clock the equivalent of an MCycle, that is, 4 TCycles
 func (t Timer) tickMCycle() {
-	t.counter = t.counter + 4
+	t.systemClock = t.systemClock + 4
 }
