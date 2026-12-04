@@ -51,11 +51,11 @@ func createMenuPage(tui *Tui) MenuPage {
 			tui.state.menuOpen = false
 			tui.app.SetFocus(tui.importBinaryInstructionsPage.inputBox)
 		case 's':
-			tui.setStackPointerPage.inputBox.SetText("")
-			tui.pages.ShowPage(SET_STACK_POINTER_MEMORY_ADDRESS_PAGE).SendToFront(SET_STACK_POINTER_MEMORY_ADDRESS_PAGE)
+			tui.setProgramCounterPage.inputBox.SetText("")
+			tui.pages.ShowPage(SET_PROGRAM_COUNTER_MEMORY_ADDRESS_PAGE).SendToFront(SET_PROGRAM_COUNTER_MEMORY_ADDRESS_PAGE)
 			tui.pages.HidePage(MENU_PAGE)
 			tui.state.menuOpen = false
-			tui.app.SetFocus(tui.setStackPointerPage.inputBox)
+			tui.app.SetFocus(tui.setProgramCounterPage.inputBox)
 		case 'm':
 			tui.state.menuOpen = false
 			tui.pages.HidePage(MENU_PAGE)
@@ -67,6 +67,16 @@ func createMenuPage(tui *Tui) MenuPage {
 				tui.pages.HidePage(MENU_PAGE)
 				tui.state.menuOpen = false
 				tui.app.SetFocus(tui.inputMemoryAddressPage.inputBox)
+			}
+		case 'x':
+			if tui.state.importedInstructions {
+				tui.gameboy.ExecuteInstruction()
+				tui.pages.ShowPage(MAIN_PAGE).SendToFront(MAIN_PAGE)
+				tui.pages.HidePage(MENU_PAGE)
+				tui.state.menuOpen = false
+				tui.app.SetFocus(*tui.state.previousFocus)
+				tui.UpdateRAMView(true)
+				tui.UpdateRegisterTables()
 			}
 		}
 		return event

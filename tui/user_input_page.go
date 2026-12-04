@@ -25,7 +25,7 @@ type InputMemoryAddressPage struct {
 	memoryAddress uint16
 }
 
-type SetStackPointerAtMemoryAddressPage struct {
+type SetProgramCounterAtMemoryAddressPage struct {
 	page          *tview.Flex
 	inputBox      *tview.InputField
 	memoryAddress uint16
@@ -168,7 +168,7 @@ func createInputMemoryAddressPage(tui *Tui) InputMemoryAddressPage {
 	return memaddrPage
 }
 
-func createSetStackPointerAtMemoryAddress(tui *Tui) SetStackPointerAtMemoryAddressPage {
+func createSetProgramCounterAtMemoryAddress(tui *Tui) SetProgramCounterAtMemoryAddressPage {
 	inputBox := tview.NewInputField().
 		SetLabel("Enter address in 0xXXXX format: ").
 		SetFieldWidth(0).
@@ -182,7 +182,7 @@ func createSetStackPointerAtMemoryAddress(tui *Tui) SetStackPointerAtMemoryAddre
 	page := tview.NewFlex().SetDirection(tview.FlexRow)
 	page.AddItem(nil, 0, 1, false).AddItem(inputBoxRow, 0, 1, true).AddItem(nil, 0, 1, false)
 
-	setSPPage := SetStackPointerAtMemoryAddressPage{
+	setPCPage := SetProgramCounterAtMemoryAddressPage{
 		page:     page,
 		inputBox: inputBox,
 	}
@@ -196,15 +196,15 @@ func createSetStackPointerAtMemoryAddress(tui *Tui) SetStackPointerAtMemoryAddre
 			}
 			address := uint16(bigaddress)
 
-			tui.pages.HidePage(SET_STACK_POINTER_MEMORY_ADDRESS_PAGE)
+			tui.pages.HidePage(SET_PROGRAM_COUNTER_MEMORY_ADDRESS_PAGE)
 			tui.app.SetFocus(*tui.state.previousFocus)
 
-			tui.gameboy.Reg.WriteSP(address)
+			tui.gameboy.Reg.WritePC(address)
 			tui.UpdateRegisterTables()
 			tui.UpdateRAMView(true)
 		}
 	})
 
-	return setSPPage
+	return setPCPage
 
 }

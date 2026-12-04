@@ -14,7 +14,7 @@ const MAIN_PAGE = "main-page"
 const MENU_PAGE = "menu-page"
 const IMPORT_BINARY_INSTRUCTIONS_PAGE = "import-bin-instructions-page"
 const INPUT_MEMORY_ADDRESS_PAGE = "memory-address-page"
-const SET_STACK_POINTER_MEMORY_ADDRESS_PAGE = "set-stack-pointer-at-memory-address-page"
+const SET_PROGRAM_COUNTER_MEMORY_ADDRESS_PAGE = "set-program-counter-at-memory-address-page"
 
 type State struct {
 	menuOpen             bool
@@ -32,7 +32,7 @@ type Tui struct {
 	menuPage                     MenuPage
 	importBinaryInstructionsPage ImportBinaryInstructionsPage
 	inputMemoryAddressPage       InputMemoryAddressPage
-	setStackPointerPage          SetStackPointerAtMemoryAddressPage
+	setProgramCounterPage        SetProgramCounterAtMemoryAddressPage
 }
 
 func (tui *Tui) UpdateRAMView(includeInstructions bool) {
@@ -43,7 +43,7 @@ func (tui *Tui) UpdateRAMView(includeInstructions bool) {
 	var text strings.Builder
 	if !includeInstructions {
 		for i, v := range tui.gameboy.RAM {
-			if i == int(tui.gameboy.Reg.ReadSP()) {
+			if i == int(tui.gameboy.Reg.ReadPC()) {
 				fmt.Fprintf(&text, "[\"%d\"][black:#98DCF5][%#04x]\t%#02x[-:-:-:-]\n", i, i, v)
 			} else {
 				fmt.Fprintf(&text, "[\"%d\"][%#04x]\t%#02x\n", i, i, v)
@@ -57,14 +57,14 @@ func (tui *Tui) UpdateRAMView(includeInstructions bool) {
 		}
 		address := 0
 		for i, instruction := range instructions {
-			if address == int(tui.gameboy.Reg.ReadSP()) {
+			if address == int(tui.gameboy.Reg.ReadPC()) {
 				fmt.Fprintf(&text, "[\"%d\"][black:#27bef5][%#04x]\t%#02x\t\t%s[-:-:-:-]", address, address, opcodes[address], tview.Escape(instruction))
 			} else {
 				fmt.Fprintf(&text, "[\"%d\"][%#04x]\t%#02x\t\t%s", address, address, opcodes[address], tview.Escape(instruction))
 			}
 			for offset := 1; offset < int(lengths[i]); offset++ {
 				operandAddress := address + offset
-				if operandAddress == int(tui.gameboy.Reg.ReadSP()) {
+				if operandAddress == int(tui.gameboy.Reg.ReadPC()) {
 					fmt.Fprintf(&text, "\n[black:#27bef5][%#04x]\t%#02x[-:-:-:-]", operandAddress, opcodes[operandAddress])
 				} else {
 					fmt.Fprintf(&text, "\n[%#04x]\t%#02x", operandAddress, opcodes[operandAddress])
@@ -78,35 +78,48 @@ func (tui *Tui) UpdateRAMView(includeInstructions bool) {
 }
 
 func (tui *Tui) UpdateRegisterTables() {
-	tui.mainPage.tab1.SetCell(0, 0, tview.NewTableCell("A").SetAlign(tview.AlignCenter))
-	tui.mainPage.tab1.SetCell(0, 1, tview.NewTableCell(fmt.Sprintf("%08b", tui.gameboy.Reg.ReadA())).SetAlign(tview.AlignCenter).SetExpansion(1))
-	tui.mainPage.tab1.SetCell(0, 2, tview.NewTableCell("F").SetAlign(tview.AlignCenter))
-	tui.mainPage.tab1.SetCell(0, 3, tview.NewTableCell(fmt.Sprintf("%08b", tui.gameboy.Reg.ReadF())).SetAlign(tview.AlignCenter).SetExpansion(1))
-	tui.mainPage.tab1.SetCell(1, 0, tview.NewTableCell("B").SetAlign(tview.AlignCenter))
-	tui.mainPage.tab1.SetCell(1, 1, tview.NewTableCell(fmt.Sprintf("%08b", tui.gameboy.Reg.ReadB())).SetAlign(tview.AlignCenter).SetExpansion(1))
-	tui.mainPage.tab1.SetCell(1, 2, tview.NewTableCell("C").SetAlign(tview.AlignCenter))
-	tui.mainPage.tab1.SetCell(1, 3, tview.NewTableCell(fmt.Sprintf("%08b", tui.gameboy.Reg.ReadC())).SetAlign(tview.AlignCenter).SetExpansion(1))
-	tui.mainPage.tab1.SetCell(2, 0, tview.NewTableCell("D").SetAlign(tview.AlignCenter))
-	tui.mainPage.tab1.SetCell(2, 1, tview.NewTableCell(fmt.Sprintf("%08b", tui.gameboy.Reg.ReadD())).SetAlign(tview.AlignCenter).SetExpansion(1))
-	tui.mainPage.tab1.SetCell(2, 2, tview.NewTableCell("E").SetAlign(tview.AlignCenter))
-	tui.mainPage.tab1.SetCell(2, 3, tview.NewTableCell(fmt.Sprintf("%08b", tui.gameboy.Reg.ReadE())).SetAlign(tview.AlignCenter).SetExpansion(1))
-	tui.mainPage.tab1.SetCell(3, 0, tview.NewTableCell("H").SetAlign(tview.AlignCenter))
-	tui.mainPage.tab1.SetCell(3, 1, tview.NewTableCell(fmt.Sprintf("%08b", tui.gameboy.Reg.ReadH())).SetAlign(tview.AlignCenter).SetExpansion(1))
-	tui.mainPage.tab1.SetCell(3, 2, tview.NewTableCell("L").SetAlign(tview.AlignCenter))
-	tui.mainPage.tab1.SetCell(3, 3, tview.NewTableCell(fmt.Sprintf("%08b", tui.gameboy.Reg.ReadL())).SetAlign(tview.AlignCenter).SetExpansion(1))
+	regA := tui.gameboy.Reg.ReadA()
+	regF := tui.gameboy.Reg.ReadF()
+	regB := tui.gameboy.Reg.ReadB()
+	regC := tui.gameboy.Reg.ReadC()
+	regD := tui.gameboy.Reg.ReadD()
+	regE := tui.gameboy.Reg.ReadE()
+	regH := tui.gameboy.Reg.ReadH()
+	regL := tui.gameboy.Reg.ReadL()
+
+	tui.mainPage.tab1.SetCell(0, 0, tview.NewTableCell(fmt.Sprintf(
+		"[red]A[blue]F[-]  [red]%08b[-][blue]%08b  [red]%#02x[blue]%02x[-]", regA, regF, regA, regF)).
+		SetAlign(tview.AlignCenter).SetExpansion(1))
+
+	tui.mainPage.tab1.SetCell(0, 1, tview.NewTableCell(fmt.Sprintf(
+		"[red]B[blue]C[-]  [red]%08b[-][blue]%08b  [red]%#02x[blue]%02x[-]", regB, regC, regB, regC)).
+		SetAlign(tview.AlignCenter).SetExpansion(1))
+
+	tui.mainPage.tab1.SetCell(1, 0, tview.NewTableCell(fmt.Sprintf(
+		"[red]D[blue]E[-]  [red]%08b[-][blue]%08b  [red]%#02x[blue]%02x[-]", regD, regE, regD, regE)).
+		SetAlign(tview.AlignCenter))
+
+	tui.mainPage.tab1.SetCell(1, 1, tview.NewTableCell(fmt.Sprintf(
+		"[red]H[blue]L[-]  [red]%08b[-][blue]%08b  [red]%#02x[blue]%02x[-]", regH, regL, regH, regL)).
+		SetAlign(tview.AlignCenter))
 
 	sp := tui.gameboy.Reg.ReadSP()
 	pc := tui.gameboy.Reg.ReadPC()
-	tui.mainPage.tab2.SetCell(0, 0, tview.NewTableCell("SP").SetAlign(tview.AlignCenter))
-	tui.mainPage.tab2.SetCell(0, 1, tview.NewTableCell(fmt.Sprintf("%016b    %#04x", sp, sp)).
-		SetAlign(tview.AlignCenter).
-		SetExpansion(1).
-		SetTextColor(tcell.ColorBlack).
-		SetBackgroundColor(tcell.NewHexColor((0x98<<16)|(0xDC<<8)|0xF5)))
+	ir := tui.gameboy.Reg.IR
+	ie := tui.gameboy.ReadInterruptEnable()
+	iflag := tui.gameboy.ReadInterruptFlag()
+	tui.mainPage.tab2.SetCell(0, 0, tview.NewTableCell(fmt.Sprintf("SP  %016b  %#04x", sp, sp)).SetAlign(tview.AlignCenter).SetExpansion(1))
 	// SetBackgroundColor(tcell.NewHexColor((0x27 << 16) | (0xBE << 8) | 0xF5))
 
-	tui.mainPage.tab2.SetCell(1, 0, tview.NewTableCell("PC").SetAlign(tview.AlignCenter))
-	tui.mainPage.tab2.SetCell(1, 1, tview.NewTableCell(fmt.Sprintf("%016b    %#04x", pc, pc)).SetAlign(tview.AlignCenter).SetExpansion(1))
+	tui.mainPage.tab2.SetCell(0, 1, tview.NewTableCell(fmt.Sprintf("PC  %016b  %#04x", pc, pc)).SetAlign(tview.AlignCenter).SetExpansion(1).
+		SetTextColor(tcell.ColorBlack).
+		SetBackgroundColor(tcell.NewHexColor((0x98<<16)|(0xDC<<8)|0xF5)))
+
+	tui.mainPage.tab2.SetCell(1, 0, tview.NewTableCell(fmt.Sprintf("IE  %08b", ie)).SetAlign(tview.AlignCenter).SetExpansion(1))
+	tui.mainPage.tab2.SetCell(1, 1, tview.NewTableCell(fmt.Sprintf("IF  %08b", iflag)).SetAlign(tview.AlignCenter).SetExpansion(1))
+
+	tui.mainPage.tab2.SetCell(2, 0, tview.NewTableCell(fmt.Sprintf("IR  %08b  %#02x", ir, ir)).SetAlign(tview.AlignCenter).SetExpansion(1))
+
 }
 
 // newTui returns a new tview application for the terminal UI
@@ -134,14 +147,14 @@ func NewTui(gb *gameboy.GameBoy) *Tui {
 	inputMemoryAddressPage := createInputMemoryAddressPage(tui)
 	tui.inputMemoryAddressPage = inputMemoryAddressPage
 
-	setStackPointerPage := createSetStackPointerAtMemoryAddress(tui)
-	tui.setStackPointerPage = setStackPointerPage
+	setProgramCounterPage := createSetProgramCounterAtMemoryAddress(tui)
+	tui.setProgramCounterPage = setProgramCounterPage
 
 	pages.AddPage(MAIN_PAGE, mainPage.page, true, true)
 	pages.AddPage(MENU_PAGE, menuPage.page, true, false)
 	pages.AddPage(IMPORT_BINARY_INSTRUCTIONS_PAGE, importBinaryInstructionsPage.page, true, false)
 	pages.AddPage(INPUT_MEMORY_ADDRESS_PAGE, inputMemoryAddressPage.page, true, false)
-	pages.AddPage(SET_STACK_POINTER_MEMORY_ADDRESS_PAGE, setStackPointerPage.page, true, false)
+	pages.AddPage(SET_PROGRAM_COUNTER_MEMORY_ADDRESS_PAGE, setProgramCounterPage.page, true, false)
 
 	tui.UpdateRAMView(false)
 	tui.UpdateRegisterTables()

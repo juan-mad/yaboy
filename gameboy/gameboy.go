@@ -1,5 +1,7 @@
 package gameboy
 
+import "bytes"
+
 type Ram [1 << 16]uint8
 
 const DIVRegister uint16 = 0xFF04
@@ -16,15 +18,16 @@ const (
 )
 
 type GameBoy struct {
-	RAM                      Ram
-	Reg                      CPURegisters
-	Started                  bool
-	IMEEnablePending         bool
-	InvalidOpcodeReached     bool
-	Timer                    Timer
-	WritingTIMA              bool
-	StateTIMA                TIMAOverflowState
-	previousTIMASignal       bool
+	RAM                  Ram
+	Reg                  CPURegisters
+	Started              bool
+	IMEEnablePending     bool
+	InvalidOpcodeReached bool
+	Timer                Timer
+	WritingTIMA          bool
+	StateTIMA            TIMAOverflowState
+	previousTIMASignal   bool
+	TestBuffer           *bytes.Buffer
 }
 
 // Returns the AND gate of TAC Enable and the selected bit of the
@@ -126,6 +129,11 @@ func (gb *GameBoy) WriteOnAddress(value uint8, addr uint16) {
 	default:
 		gb.RAM[addr] = value
 	}
+
+	if addr == 0xFF02 && value == 0x81 {
+		gb.TestBuffer.WriteByte(gb.RAM[0xFF01])
+	}
+
 }
 
 // WriteInterruptEnable writes into the IE/Interrupt enable register, present

@@ -9,6 +9,7 @@ type MainPage struct {
 	page        *tview.Flex
 	readingBox  *tview.TextView
 	infoBox     *tview.TextView
+	logBox      *tview.TextView
 	registerBox *tview.Flex
 	tab1        *tview.Table
 	tab2        *tview.Table
@@ -25,10 +26,14 @@ func createMainPage(tui *Tui) MainPage {
 		SetRegions(true).
 		SetWordWrap(true)
 
+	var logBox = tview.NewTextView()
+	logBox.SetBorder(true)
+
 	var infoBox = tview.NewTextView().SetText(informationText)
 	readingBox.SetBorder(true)
 	infoBox.SetBorder(true)
 	infoCol.AddItem(readingBox, 0, 7, false)
+	infoCol.AddItem(logBox, 0, 1, false)
 	infoCol.AddItem(infoBox, 0, 1, false)
 
 	var memCol = tview.NewFlex().SetDirection(tview.FlexRow)
@@ -90,6 +95,13 @@ func createMainPage(tui *Tui) MainPage {
 			// 	app.SetFocus(ramView)
 			// case 'i':
 			// 	ramView.Highlight("123")
+
+		case 'x':
+			if tui.state.importedInstructions {
+				tui.gameboy.ExecuteInstruction()
+				tui.UpdateRAMView(true)
+				tui.UpdateRegisterTables()
+			}
 		}
 
 		return event
