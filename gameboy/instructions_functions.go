@@ -3,8 +3,12 @@ package gameboy
 // Adds up two unsigned 8 bit variables. Returns the value of the
 // sum and the carry array
 func AddUnsigned8(a, b uint8) (result uint8, halfCarry, carry bool) {
-	carry_per_bit := a & b
-	return a + b, (carry_per_bit>>3)&0b1 == 1, (carry_per_bit >> 7 & 0b1) == 1
+	sum := uint16(a) + uint16(b)
+
+	result = uint8(sum)
+	halfCarry = (a&0x0F)+(b&0x0F) > 0x0F
+	carry = sum > 0xFF
+	return result, halfCarry, carry
 }
 
 func SubstractUnsigned8(a, b uint8) (result uint8, halfCarry, carry bool) {
