@@ -151,9 +151,9 @@ func (r CPURegisters) ReadZeroFlag() bool {
 // Used by conditional jumps.
 func (r *CPURegisters) SetZeroFlag(state bool) {
 	if state {
-		r.AF = r.AF & ((0xFF << 8) | uint16(0b10000000))
+		r.AF = r.AF | 0x0080
 	} else {
-		r.AF = r.AF & ((0xFF << 8) & uint16(0b01111111))
+		r.AF = r.AF &^ 0x0080
 	}
 }
 
@@ -167,9 +167,9 @@ func (r CPURegisters) ReadSubstractionFlag() bool {
 // It is set iff the previous operation was a substraction.
 func (r *CPURegisters) SetSubstractionFlag(state bool) {
 	if state {
-		r.AF = r.AF & ((0xFF << 8) | uint16(0b01000000))
+		r.AF = r.AF | 0x0040
 	} else {
-		r.AF = r.AF & ((0xFF << 8) & uint16(0b10111111))
+		r.AF = r.AF &^ 0x0040
 	}
 }
 
@@ -183,9 +183,9 @@ func (r CPURegisters) ReadHalfCarryFlag() bool {
 // It is set iff the previous operation raised a half carry.
 func (r CPURegisters) SetHalfCarryFlag(state bool) {
 	if state {
-		r.AF = r.AF & ((0xFF << 8) | uint16(0b00100000))
+		r.AF = r.AF | 0x0020
 	} else {
-		r.AF = r.AF & ((0xFF << 8) & uint16(0b11011111))
+		r.AF = r.AF &^ 0x0020
 	}
 }
 
@@ -209,8 +209,8 @@ func (r CPURegisters) ReadCarryFlag() bool {
 // Used by conditional jumps and instructions such as ADC, SBC, RL, RLA, etc.
 func (r *CPURegisters) SetCarryFlag(state bool) {
 	if state {
-		r.AF = r.AF & ((0xFF << 8) | uint16(0b00010000))
+		r.AF = r.AF | 0x0010
 	} else {
-		r.AF = r.AF & ((0xFF << 8) & uint16(0b11101111))
+		r.AF = r.AF &^ 0x0010
 	}
 }
