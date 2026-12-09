@@ -66,7 +66,7 @@ func createMenuPage(tui *Tui) MenuPage {
 			tui.pages.HidePage(MENU_PAGE)
 			tui.state.menuOpen = false
 			tui.app.SetFocus(*tui.state.previousFocus)
-			tui.UpdateRAMView(true)
+			tui.UpdateRAMView()
 			tui.UpdateRegisterTables()
 		}
 		return event

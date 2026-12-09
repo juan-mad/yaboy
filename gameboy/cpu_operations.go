@@ -181,7 +181,7 @@ func (r CPURegisters) ReadHalfCarryFlag() bool {
 
 // SetHalfCarryFlag returns the half carry flag.
 // It is set iff the previous operation raised a half carry.
-func (r CPURegisters) SetHalfCarryFlag(state bool) {
+func (r *CPURegisters) SetHalfCarryFlag(state bool) {
 	if state {
 		r.AF = r.AF | 0x0020
 	} else {

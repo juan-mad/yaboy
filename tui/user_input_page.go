@@ -23,6 +23,11 @@ type SetProgramCounterAtMemoryAddressPage struct {
 	memoryAddress uint16
 }
 
+type ToggleBreakpointPage struct {
+	page     *tview.Flex
+	inputBox *tview.InputField
+}
+
 // loadBinaryInstructions loads a binary file containing instructions. Returns a slice of string.
 func loadBinaryInstructions(path string) ([]uint8, []string, []uint8) {
 	opcodes, err := enc.ReadBinaryFile(path)
@@ -83,7 +88,7 @@ func createLoadCartridgePage(tui *Tui) LoadCartridgePage {
 				tui.gameboy.RAM[uint16(i)] = opcode
 			}
 
-			tui.UpdateRAMView(true)
+			tui.UpdateRAMView()
 
 		} else if key == tcell.KeyESC {
 			tui.pages.HidePage(IMPORT_BINARY_INSTRUCTIONS_PAGE)
@@ -132,10 +137,60 @@ func createSetProgramCounterAtMemoryAddress(tui *Tui) SetProgramCounterAtMemoryA
 
 			tui.gameboy.Reg.WritePC(address)
 			tui.UpdateRegisterTables()
-			tui.UpdateRAMView(true)
+			tui.UpdateRAMView()
 		}
 	})
 
 	return setPCPage
 
+}
+
+func createToggleBreakpointPage(tui *Tui) ToggleBreakpointPage {
+	inputBox := tview.NewInputField().
+		SetLabel("Enter breakpoint address: ").
+		SetFieldWidth(0).
+		SetFieldBackgroundColor(tcell.ColorDarkGrey).
+		SetFieldTextColor(tcell.ColorBlack)
+	inputBox.SetBorder(true).SetTitle("Toggle breakpoint at address")
+
+	inputBoxRow := tview.NewFlex().SetDirection(tview.FlexColumn)
+	inputBoxRow.AddItem(nil, 0, 1, false).
+		AddItem(inputBox, 0, 1, true).
+		AddItem(nil, 0, 1, false)
+
+	page := tview.NewFlex().SetDirection(tview.FlexRow)
+	page.AddItem(nil, 0, 1, false).
+		AddItem(inputBoxRow, 0, 1, true).
+		AddItem(nil, 0, 1, false)
+
+	inputPage := ToggleBreakpointPage{
+		page:     page,
+		inputBox: inputBox,
+	}
+	inputBox.SetDoneFunc(func(key tcell.Key) {
+		if key == tcell.KeyEnter {
+			value := inputBox.GetText()
+			bigaddress, err := strconv.ParseUint(value, 0, 16)
+			if err != nil {
+				panic(err)
+			}
+
+			address := uint16(bigaddress)
+
+			if _, ok := tui.breakpoints[address]; ok {
+				delete(tui.breakpoints, address)
+			} else {
+				tui.breakpoints[address] = struct{}{}
+			}
+
+			tui.pages.HidePage(TOGGLE_BREAKPOINT_PAGE)
+			tui.app.SetFocus(*tui.state.previousFocus)
+
+			tui.UpdateRegisterTables()
+			tui.UpdateRAMView()
+
+		}
+	})
+
+	return inputPage
 }

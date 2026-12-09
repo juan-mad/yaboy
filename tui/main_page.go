@@ -58,6 +58,7 @@ func createMainPage(tui *Tui) MainPage {
 	mainPage := MainPage{
 		page:        page,
 		infoBox:     infoBox,
+		logBox:      logBox,
 		registerBox: registerBox,
 		tab1:        tab1,
 		tab2:        tab2,
@@ -67,7 +68,7 @@ func createMainPage(tui *Tui) MainPage {
 	tui.pages.AddPage(MAIN_PAGE, page, true, true)
 
 	mainPage.page.SetInputCapture(func(event *tcell.EventKey) *tcell.EventKey {
-		if tui.state.menuOpen {
+		if tui.state.menuOpen || tui.state.debugOpen {
 			return event
 		}
 
@@ -83,6 +84,13 @@ func createMainPage(tui *Tui) MainPage {
 			tui.state.menuOpen = true
 			tui.app.SetFocus(tui.menuPage.page)
 			return nil
+		case 'd':
+			focus := tui.app.GetFocus()
+			tui.state.previousFocus = &focus
+			tui.pages.ShowPage(DEBUG_PAGE).SendToFront(DEBUG_PAGE)
+			tui.state.debugOpen = true
+			tui.app.SetFocus(tui.debugPage.page)
+			return nil
 			// case 's':
 			// 	ramView.ScrollToHighlight()
 			// case 'r':
@@ -91,9 +99,7 @@ func createMainPage(tui *Tui) MainPage {
 			// 	ramView.Highlight("123")
 
 		case 'x':
-			tui.gameboy.ExecuteInstruction()
-			tui.UpdateRAMView(true)
-			tui.UpdateRegisterTables()
+			tui.ExecuteInstruction(true)
 		}
 
 		return event

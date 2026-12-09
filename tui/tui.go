@@ -12,16 +12,17 @@ import (
 
 const MAIN_PAGE = "main-page"
 const MENU_PAGE = "menu-page"
+const DEBUG_PAGE = "debug-page"
 const IMPORT_BINARY_INSTRUCTIONS_PAGE = "import-bin-instructions-page"
 const LOAD_CARTRIDGE_PAGE = "load-cartridge-page"
+const TOGGLE_BREAKPOINT_PAGE = "toggle-breakpoint-page"
 const INPUT_MEMORY_ADDRESS_PAGE = "memory-address-page"
 const SET_PROGRAM_COUNTER_MEMORY_ADDRESS_PAGE = "set-program-counter-at-memory-address-page"
 
 type State struct {
-	menuOpen             bool
-	importBinaryPageOpen bool
-	importedInstructions bool
-	previousFocus        *tview.Primitive
+	menuOpen      bool
+	debugOpen     bool
+	previousFocus *tview.Primitive
 }
 
 type Tui struct {
@@ -31,48 +32,53 @@ type Tui struct {
 	state                 State
 	mainPage              MainPage
 	menuPage              MenuPage
+	debugPage             DebugPage
+	toggleBreakpointPage  ToggleBreakpointPage
 	loadCartridgePage     LoadCartridgePage
 	setProgramCounterPage SetProgramCounterAtMemoryAddressPage
+	breakpoints           map[uint16]struct{}
 }
 
-func (tui *Tui) UpdateRAMView(includeInstructions bool) {
+func (tui *Tui) UpdateRAMView() {
 	// Clear current text
 	tui.mainPage.ramView.Clear()
 
 	// Update RAM text to current state
 	var text strings.Builder
-	if !includeInstructions {
-		for i, v := range tui.gameboy.RAM {
-			if i == int(tui.gameboy.Reg.ReadPC()) {
-				fmt.Fprintf(&text, "[\"%d\"][black:#98DCF5][%#04x]\t%#02x[-:-:-:-]\n", i, i, v)
+
+	opcodes := tui.gameboy.RAM[:]
+	instructions, lengths, err := decompiler.DecodeBytes(opcodes)
+	if err != nil {
+		panic(err)
+	}
+	address := 0
+
+	for i, instruction := range instructions {
+		_, isBreakpoint := tui.breakpoints[uint16(address)]
+		if address == int(tui.gameboy.PreviousPC) {
+			fmt.Fprintf(&text, "[\"%d\"][black:#27bef5][%#04x]\t%#02x\t\t%s[-:-:-:-]", address, address, opcodes[address], tview.Escape(instruction))
+		} else {
+			fmt.Fprintf(&text, "[\"%d\"][%#04x]\t%#02x\t\t%s", address, address, opcodes[address], tview.Escape(instruction))
+		}
+
+		if isBreakpoint {
+			fmt.Fprintf(&text, "\t[#880000]<-- breakpoint[-:-:-:-]")
+		}
+
+		for offset := 1; offset < int(lengths[i]); offset++ {
+			operandAddress := address + offset
+			_, isBreakpoint := tui.breakpoints[uint16(operandAddress)]
+			if operandAddress == int(tui.gameboy.Reg.ReadPC()) {
+				fmt.Fprintf(&text, "\n[black:#27bef5][%#04x]\t%#02x[-:-:-:-]", operandAddress, opcodes[operandAddress])
 			} else {
-				fmt.Fprintf(&text, "[\"%d\"][%#04x]\t%#02x\n", i, i, v)
+				fmt.Fprintf(&text, "\n[%#04x]\t%#02x", operandAddress, opcodes[operandAddress])
+			}
+			if isBreakpoint {
+				fmt.Fprintf(&text, "\t[#880000]<-- breakpoint[-:-:-:-]")
 			}
 		}
-	} else {
-		opcodes := tui.gameboy.RAM[:]
-		instructions, lengths, err := decompiler.DecodeBytes(opcodes)
-		if err != nil {
-			panic(err)
-		}
-		address := 0
-		for i, instruction := range instructions {
-			if address == int(tui.gameboy.Reg.ReadPC()) {
-				fmt.Fprintf(&text, "[\"%d\"][black:#27bef5][%#04x]\t%#02x\t\t%s[-:-:-:-]", address, address, opcodes[address], tview.Escape(instruction))
-			} else {
-				fmt.Fprintf(&text, "[\"%d\"][%#04x]\t%#02x\t\t%s", address, address, opcodes[address], tview.Escape(instruction))
-			}
-			for offset := 1; offset < int(lengths[i]); offset++ {
-				operandAddress := address + offset
-				if operandAddress == int(tui.gameboy.Reg.ReadPC()) {
-					fmt.Fprintf(&text, "\n[black:#27bef5][%#04x]\t%#02x[-:-:-:-]", operandAddress, opcodes[operandAddress])
-				} else {
-					fmt.Fprintf(&text, "\n[%#04x]\t%#02x", operandAddress, opcodes[operandAddress])
-				}
-			}
-			fmt.Fprintf(&text, "[\"\"]\n")
-			address += int(lengths[i])
-		}
+		fmt.Fprintf(&text, "[\"\"]\n")
+		address += int(lengths[i])
 	}
 	tui.mainPage.ramView.SetText(text.String())
 }
@@ -113,7 +119,7 @@ func (tui *Tui) UpdateRegisterTables() {
 
 	tui.mainPage.tab2.SetCell(0, 1, tview.NewTableCell(fmt.Sprintf("PC  %016b  %#04x", pc, pc)).SetAlign(tview.AlignCenter).SetExpansion(1).
 		SetTextColor(tcell.ColorBlack).
-		SetBackgroundColor(tcell.NewHexColor((0x98<<16)|(0xDC<<8)|0xF5)))
+		SetBackgroundColor(tcell.NewHexColor((0x48<<16)|(0x9C<<8)|0xC5)))
 
 	tui.mainPage.tab2.SetCell(1, 0, tview.NewTableCell(fmt.Sprintf("IE  %08b", ie)).SetAlign(tview.AlignCenter).SetExpansion(1))
 	tui.mainPage.tab2.SetCell(1, 1, tview.NewTableCell(fmt.Sprintf("IF  %08b", iflag)).SetAlign(tview.AlignCenter).SetExpansion(1))
@@ -129,10 +135,11 @@ func NewTui(gb *gameboy.GameBoy) *Tui {
 	var pages = tview.NewPages()
 
 	tui := &Tui{
-		app:     app,
-		pages:   pages,
-		gameboy: gb,
-		state:   State{},
+		app:         app,
+		pages:       pages,
+		gameboy:     gb,
+		state:       State{},
+		breakpoints: map[uint16]struct{}{},
 	}
 
 	mainPage := createMainPage(tui)
@@ -140,6 +147,12 @@ func NewTui(gb *gameboy.GameBoy) *Tui {
 
 	menuPage := createMenuPage(tui)
 	tui.menuPage = menuPage
+
+	debugPage := createDebugPage(tui)
+	tui.debugPage = debugPage
+
+	toggleBreakpointpage := createToggleBreakpointPage(tui)
+	tui.toggleBreakpointPage = toggleBreakpointpage
 
 	loadCartridgePage := createLoadCartridgePage(tui)
 	tui.loadCartridgePage = loadCartridgePage
@@ -149,13 +162,34 @@ func NewTui(gb *gameboy.GameBoy) *Tui {
 
 	pages.AddPage(MAIN_PAGE, mainPage.page, true, true)
 	pages.AddPage(MENU_PAGE, menuPage.page, true, false)
+	pages.AddPage(DEBUG_PAGE, debugPage.page, true, false)
+	pages.AddPage(TOGGLE_BREAKPOINT_PAGE, toggleBreakpointpage.page, true, false)
 	pages.AddPage(LOAD_CARTRIDGE_PAGE, loadCartridgePage.page, true, false)
 	pages.AddPage(SET_PROGRAM_COUNTER_MEMORY_ADDRESS_PAGE, setProgramCounterPage.page, true, false)
 
-	tui.UpdateRAMView(false)
+	tui.UpdateRAMView()
 	tui.UpdateRegisterTables()
 
 	return tui
+}
+
+func (t *Tui) ExecuteInstruction(updateViews bool) {
+	t.gameboy.ExecuteInstruction()
+
+	if updateViews {
+		t.UpdateRAMView()
+		t.UpdateRegisterTables()
+	}
+}
+
+func (t *Tui) ContinueExecution() {
+	for {
+		_, isBreakpoint := t.breakpoints[t.gameboy.Reg.PC]
+		if isBreakpoint {
+			return
+		}
+		t.ExecuteInstruction(false)
+	}
 }
 
 func (t *Tui) Run() {

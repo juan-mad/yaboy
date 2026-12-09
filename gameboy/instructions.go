@@ -35,25 +35,25 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x01: // LD BC, n16
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M4/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteBC((uint16(W) << 8) | uint16(Z))
 		gb.TickMCycle()
@@ -67,7 +67,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x03: // INC BC
@@ -79,7 +79,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x04: // INC B
@@ -93,7 +93,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x05: // DEC B
@@ -107,20 +107,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x06: // LD B, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.PC)
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteB(Z)
 		gb.TickMCycle()
@@ -137,7 +137,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(result)
 		gb.TickMCycle()
@@ -145,12 +145,12 @@ func (gb *GameBoy) ExecuteInstruction() {
 	case 0x08: // LD (nn), SP
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		target := (uint16(W) << 8) | uint16(Z)
@@ -168,7 +168,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x09: // ADD HL, BC
@@ -192,7 +192,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x0A: // LD A, [BC]
@@ -204,7 +204,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(Z)
 		gb.TickMCycle()
@@ -218,7 +218,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x0C: // INC C
@@ -232,7 +232,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x0D:
@@ -246,20 +246,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x0E: // LD C, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.PC)
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteC(Z)
 		gb.TickMCycle()
@@ -276,7 +276,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(result)
 		gb.TickMCycle()
@@ -286,19 +286,19 @@ func (gb *GameBoy) ExecuteInstruction() {
 	case 0x11: // LD DE, n16
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M4/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteDE((uint16(W) << 8) | uint16(Z))
 		gb.TickMCycle()
@@ -313,7 +313,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IR = opcode
 		gb.TickMCycle()
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x13: // INC DE
@@ -325,7 +325,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x14: // INC D
@@ -339,7 +339,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x15: // DEC D
@@ -353,20 +353,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x16: // LD D, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.PC)
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteD(Z)
 		gb.TickMCycle()
@@ -383,7 +383,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(result)
 		gb.TickMCycle()
@@ -391,7 +391,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 	case 0x18: // JR e
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
@@ -416,7 +416,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(target)
 		gb.Reg.IR = opcode
 
-		gb.Reg.WritePC(target + 1)
+		gb.WritePC(target + 1)
 		gb.TickMCycle()
 
 	case 0x19: // ADD HL, DE
@@ -440,7 +440,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x1A: // LD A, [DE]
@@ -452,7 +452,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(Z)
 		gb.TickMCycle()
@@ -466,7 +466,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x1C: // INC E
@@ -480,7 +480,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x1D: // DEC E
@@ -494,20 +494,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x1E: // LD E, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.PC)
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteE(Z)
 		gb.TickMCycle()
@@ -524,7 +524,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(result)
 		gb.TickMCycle()
@@ -532,7 +532,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 	case 0x20: // JR NZ, e8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		if !gb.Reg.ReadZeroFlag() {
@@ -558,33 +558,33 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(target)
 			gb.Reg.IR = opcode
 
-			gb.Reg.WritePC(target + 1)
+			gb.WritePC(target + 1)
 			gb.TickMCycle()
 		} else {
 			// M3/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
 	case 0x21: // LD HL, n16
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M4/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteHL((uint16(W) << 8) | uint16(Z))
 		gb.TickMCycle()
@@ -599,7 +599,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x23: // INC HL
@@ -611,7 +611,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x24: // INC H
@@ -625,7 +625,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x25: // DEC H
@@ -639,20 +639,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x26: // LD H, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.PC)
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteH(Z)
 		gb.TickMCycle()
@@ -687,7 +687,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(result)
 		gb.TickMCycle()
@@ -695,7 +695,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 	case 0x28: // JR Z, e8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		if gb.Reg.ReadZeroFlag() {
@@ -721,14 +721,14 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(target)
 			gb.Reg.IR = opcode
 
-			gb.Reg.WritePC(target + 1)
+			gb.WritePC(target + 1)
 			gb.TickMCycle()
 		} else {
 			// M3/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
@@ -753,7 +753,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x2A: // LD A, [HL+]
@@ -766,7 +766,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.Reg.WriteA(Z)
 		gb.TickMCycle()
 
@@ -779,7 +779,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x2C: // INC L
@@ -793,7 +793,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x2D: // DEC L
@@ -807,20 +807,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x2E: // LD L, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.PC)
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(Z)
 		gb.TickMCycle()
@@ -834,13 +834,13 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x30: // JR NC, e8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		if !gb.Reg.ReadCarryFlag() {
@@ -866,33 +866,33 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(target)
 			gb.Reg.IR = opcode
 
-			gb.Reg.WritePC(target + 1)
+			gb.WritePC(target + 1)
 			gb.TickMCycle()
 		} else {
 			// M3/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
 	case 0x31: // LD SP, n16
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M4/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteSP((uint16(W) << 8) | uint16(Z))
 		gb.TickMCycle()
@@ -907,7 +907,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x33: // INC SP
@@ -919,7 +919,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x34: // INC [HL]
@@ -937,7 +937,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x35:
@@ -955,13 +955,13 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x36: // LD [HL], n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.PC)
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
@@ -972,7 +972,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteH(Z)
 		gb.TickMCycle()
@@ -985,13 +985,13 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x38: // JR C, e8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		if gb.Reg.ReadCarryFlag() {
@@ -1017,14 +1017,14 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(target)
 			gb.Reg.IR = opcode
 
-			gb.Reg.WritePC(target + 1)
+			gb.WritePC(target + 1)
 			gb.TickMCycle()
 		} else {
 			// M3/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
@@ -1050,7 +1050,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x3A: // LD A, [HL-]
@@ -1063,7 +1063,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.Reg.WriteA(Z)
 		gb.TickMCycle()
 
@@ -1076,7 +1076,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x3C: // INC A
@@ -1090,7 +1090,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x3D: // DEC A
@@ -1104,20 +1104,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x3E: // LD A, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.PC)
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(Z)
 		gb.TickMCycle()
@@ -1131,7 +1131,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x40: // LD B, B
@@ -1139,7 +1139,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteB(gb.Reg.ReadB())
 		gb.TickMCycle()
@@ -1149,7 +1149,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteB(gb.Reg.ReadC())
 		gb.TickMCycle()
@@ -1159,7 +1159,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteB(gb.Reg.ReadD())
 		gb.TickMCycle()
@@ -1169,7 +1169,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteB(gb.Reg.ReadE())
 		gb.TickMCycle()
@@ -1179,7 +1179,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteB(gb.Reg.ReadH())
 		gb.TickMCycle()
@@ -1189,7 +1189,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteB(gb.Reg.ReadL())
 		gb.TickMCycle()
@@ -1203,7 +1203,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteB(Z)
 		gb.TickMCycle()
@@ -1213,9 +1213,9 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
-		gb.Reg.WriteA(gb.Reg.ReadA())
+		gb.Reg.WriteB(gb.Reg.ReadA())
 		gb.TickMCycle()
 
 	case 0x48: // LD A, B
@@ -1223,7 +1223,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(gb.Reg.ReadB())
 		gb.TickMCycle()
@@ -1233,7 +1233,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(gb.Reg.ReadC())
 		gb.TickMCycle()
@@ -1243,7 +1243,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(gb.Reg.ReadD())
 		gb.TickMCycle()
@@ -1253,7 +1253,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(gb.Reg.ReadE())
 		gb.TickMCycle()
@@ -1263,7 +1263,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(gb.Reg.ReadH())
 		gb.TickMCycle()
@@ -1273,7 +1273,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(gb.Reg.ReadL())
 		gb.TickMCycle()
@@ -1287,7 +1287,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(Z)
 		gb.TickMCycle()
@@ -1297,7 +1297,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteA(gb.Reg.ReadA())
 		gb.TickMCycle()
@@ -1307,7 +1307,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteD(gb.Reg.ReadB())
 		gb.TickMCycle()
@@ -1317,7 +1317,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteD(gb.Reg.ReadC())
 		gb.TickMCycle()
@@ -1327,7 +1327,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteD(gb.Reg.ReadD())
 		gb.TickMCycle()
@@ -1337,7 +1337,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteD(gb.Reg.ReadE())
 		gb.TickMCycle()
@@ -1347,7 +1347,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteD(gb.Reg.ReadH())
 		gb.TickMCycle()
@@ -1357,7 +1357,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteD(gb.Reg.ReadL())
 		gb.TickMCycle()
@@ -1371,7 +1371,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteD(Z)
 		gb.TickMCycle()
@@ -1381,7 +1381,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteD(gb.Reg.ReadA())
 		gb.TickMCycle()
@@ -1391,7 +1391,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteE(gb.Reg.ReadB())
 		gb.TickMCycle()
@@ -1401,7 +1401,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteE(gb.Reg.ReadC())
 		gb.TickMCycle()
@@ -1411,7 +1411,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteE(gb.Reg.ReadD())
 		gb.TickMCycle()
@@ -1421,7 +1421,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteE(gb.Reg.ReadE())
 		gb.TickMCycle()
@@ -1431,7 +1431,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteE(gb.Reg.ReadH())
 		gb.TickMCycle()
@@ -1441,7 +1441,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteE(gb.Reg.ReadL())
 		gb.TickMCycle()
@@ -1455,7 +1455,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteE(Z)
 		gb.TickMCycle()
@@ -1465,7 +1465,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteE(gb.Reg.ReadA())
 		gb.TickMCycle()
@@ -1475,7 +1475,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteH(gb.Reg.ReadB())
 		gb.TickMCycle()
@@ -1485,7 +1485,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteH(gb.Reg.ReadC())
 		gb.TickMCycle()
@@ -1495,7 +1495,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteH(gb.Reg.ReadD())
 		gb.TickMCycle()
@@ -1505,7 +1505,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteH(gb.Reg.ReadE())
 		gb.TickMCycle()
@@ -1515,7 +1515,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteH(gb.Reg.ReadH())
 		gb.TickMCycle()
@@ -1525,7 +1525,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteH(gb.Reg.ReadL())
 		gb.TickMCycle()
@@ -1539,7 +1539,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteH(Z)
 		gb.TickMCycle()
@@ -1549,7 +1549,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteH(gb.Reg.ReadA())
 		gb.TickMCycle()
@@ -1559,7 +1559,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadB())
 		gb.TickMCycle()
@@ -1569,7 +1569,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadC())
 		gb.TickMCycle()
@@ -1579,7 +1579,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadD())
 		gb.TickMCycle()
@@ -1589,7 +1589,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadE())
 		gb.TickMCycle()
@@ -1599,7 +1599,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadH())
 		gb.TickMCycle()
@@ -1609,7 +1609,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadL())
 		gb.TickMCycle()
@@ -1623,7 +1623,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(Z)
 		gb.TickMCycle()
@@ -1633,7 +1633,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadA())
 		gb.TickMCycle()
@@ -1647,7 +1647,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x71: // LD [HL], C
@@ -1659,7 +1659,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x72: // LD [HL], D
@@ -1671,7 +1671,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x73: // LD [HL], E
@@ -1683,7 +1683,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x74: // LD [HL], H
@@ -1695,7 +1695,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x75: // LD [HL], L
@@ -1707,7 +1707,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x76: // HALT TODO
@@ -1723,7 +1723,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x78: // LD L, B
@@ -1731,7 +1731,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadB())
 		gb.TickMCycle()
@@ -1741,7 +1741,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadC())
 		gb.TickMCycle()
@@ -1751,7 +1751,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadD())
 		gb.TickMCycle()
@@ -1761,7 +1761,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadE())
 		gb.TickMCycle()
@@ -1771,7 +1771,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadH())
 		gb.TickMCycle()
@@ -1781,7 +1781,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadL())
 		gb.TickMCycle()
@@ -1795,7 +1795,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(Z)
 		gb.TickMCycle()
@@ -1805,7 +1805,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteL(gb.Reg.ReadA())
 		gb.TickMCycle()
@@ -1822,7 +1822,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x81: // ADD A, C
@@ -1837,7 +1837,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x82: // ADD A, D
@@ -1852,7 +1852,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x83: // ADD A, E
@@ -1867,7 +1867,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x84: // ADD A, H
@@ -1882,7 +1882,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x85: // ADD A, L
@@ -1897,7 +1897,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x86: // ADD A, [HL]
@@ -1916,7 +1916,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x87: // ADD A, A
@@ -1931,7 +1931,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x88: // ADC A, B
@@ -1946,7 +1946,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x89: // ADC A, C
@@ -1961,7 +1961,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x8A: // ADC A, D
@@ -1976,7 +1976,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x8B: // ADC A, E
@@ -1991,7 +1991,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x8C: // ADC A, H
@@ -2006,7 +2006,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x8D: // ADC A, L
@@ -2021,7 +2021,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x8E: // ADC A, [HL]
@@ -2040,7 +2040,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x8F: // ADC A, A
@@ -2055,7 +2055,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x90: // SUB A, B
@@ -2070,7 +2070,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x91: // SUB A, C
@@ -2085,7 +2085,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x92: // SUB A, D
@@ -2100,7 +2100,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x93: // SUB A, E
@@ -2115,7 +2115,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x94: // SUB A, H
@@ -2130,7 +2130,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x95: // SUB A, L
@@ -2145,7 +2145,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x96: // SUB A, [HL]
@@ -2164,7 +2164,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x97: // SUB A, A
@@ -2179,7 +2179,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x98: // SBC A, B
@@ -2194,7 +2194,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x99: // SBC A, C
@@ -2209,7 +2209,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x9A: // SBC A, D
@@ -2224,7 +2224,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x9B: // SBC A, E
@@ -2239,7 +2239,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x9C: // SBC A, H
@@ -2254,7 +2254,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x9D: // SBC A, L
@@ -2269,7 +2269,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x9E: // SBC A, [HL]
@@ -2287,7 +2287,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0x9F: // SBC A, A
@@ -2302,7 +2302,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xA0: // AND A, B
@@ -2318,7 +2318,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xA1: // AND A, C
@@ -2334,7 +2334,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xA2: // AND A, D
@@ -2350,7 +2350,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xA3: // AND A, E
@@ -2366,7 +2366,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xA4: // AND A, H
@@ -2382,7 +2382,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xA5: // AND A, L
@@ -2398,7 +2398,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xA6: // AND A, [HL]
@@ -2418,7 +2418,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xA7: // AND A, A
@@ -2435,7 +2435,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xA8: // XOR A, B
@@ -2451,7 +2451,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xA9: // XOR A, C
@@ -2467,7 +2467,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xAA: // XOR A, D
@@ -2483,7 +2483,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xAB: // XOR A, E
@@ -2499,7 +2499,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xAC: // XOR A, H
@@ -2515,7 +2515,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xAD: // XOR A, L
@@ -2531,7 +2531,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xAE: // XOR A, [HL]
@@ -2551,7 +2551,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xAF: // XOR A, A
@@ -2567,7 +2567,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xB0: // OR A, B
@@ -2583,7 +2583,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xB1: // OR A, C
@@ -2599,7 +2599,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xB2: // OR A, D
@@ -2615,7 +2615,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xB3: // OR A, E
@@ -2631,7 +2631,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xB4: // OR A, H
@@ -2647,7 +2647,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xB5: // OR A, L
@@ -2663,7 +2663,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xB6: // OR A, [HL]
@@ -2683,7 +2683,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xB7: // OR A, A
@@ -2701,7 +2701,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xB8: // CP A, B
@@ -2715,7 +2715,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xB9: // CP A, C
@@ -2729,7 +2729,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xBA: // CP A, D
@@ -2743,7 +2743,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xBB: // CP A, E
@@ -2757,7 +2757,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xBC: // CP A, H
@@ -2771,7 +2771,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xBD: // CP A, L
@@ -2785,7 +2785,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xBE: // CP A, [HL]
@@ -2803,7 +2803,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xBF: // CP A, A
@@ -2817,7 +2817,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xC0: // RET NZ
@@ -2835,21 +2835,21 @@ func (gb *GameBoy) ExecuteInstruction() {
 			gb.TickMCycle()
 
 			// M5
-			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+			gb.WritePC(uint16(W)<<8 | uint16(Z))
 			gb.TickMCycle()
 
 			// M6/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		} else {
 			// M3/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
@@ -2869,7 +2869,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteBC((uint16(W) << 8) | uint16(Z))
 		gb.TickMCycle()
@@ -2878,65 +2878,65 @@ func (gb *GameBoy) ExecuteInstruction() {
 		// absolute address is always read, even if no jump happens!
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		if !gb.Reg.ReadZeroFlag() { // NZ condition is true
 			// M4
-			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+			gb.WritePC(uint16(W)<<8 | uint16(Z))
 			gb.TickMCycle()
 
 			// M5/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		} else {
 			// M4/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
 	case 0xC3: // JP n16
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M4
-		gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+		gb.WritePC(uint16(W)<<8 | uint16(Z))
 		gb.TickMCycle()
 
 		// M5/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xC4: // CALL NZ, n16
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		if !gb.Reg.ReadZeroFlag() {
@@ -2951,21 +2951,21 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 			// M6
 			gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
-			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+			gb.WritePC(uint16(W)<<8 | uint16(Z))
 			gb.TickMCycle()
 
 			// M7/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		} else {
 			// M4/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
@@ -2987,13 +2987,13 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xC6: // ADD A, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
@@ -3007,7 +3007,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xC7: // RST 0x00
@@ -3022,14 +3022,14 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		// M4
 		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
-		gb.Reg.WritePC(0x0000)
+		gb.WritePC(0x0000)
 		gb.TickMCycle()
 
 		// M5/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xC8: // RET Z
@@ -3047,21 +3047,21 @@ func (gb *GameBoy) ExecuteInstruction() {
 			gb.TickMCycle()
 
 			// M5
-			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+			gb.WritePC(uint16(W)<<8 | uint16(Z))
 			gb.TickMCycle()
 
 			// M6/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		} else {
 			// M3/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
@@ -3077,45 +3077,45 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M4
-		gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+		gb.WritePC(uint16(W)<<8 | uint16(Z))
 		gb.TickMCycle()
 
 		// M5/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xCA: // JP Z, n16
 		// absolute address is always read, even if no jump happens!
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		if gb.Reg.ReadZeroFlag() { // Z condition is true
 			// M4
-			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+			gb.WritePC(uint16(W)<<8 | uint16(Z))
 			gb.TickMCycle()
 
 			// M5/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		} else {
 			// M4/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
@@ -3124,7 +3124,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		switch opcode {
@@ -3140,7 +3140,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteB(result)
 			gb.TickMCycle()
@@ -3157,7 +3157,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteC(result)
 			gb.TickMCycle()
@@ -3174,7 +3174,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteD(result)
 			gb.TickMCycle()
@@ -3191,7 +3191,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteE(result)
 			gb.TickMCycle()
@@ -3208,7 +3208,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteH(result)
 			gb.TickMCycle()
@@ -3225,7 +3225,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteL(result)
 			gb.TickMCycle()
@@ -3248,7 +3248,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(result, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -3265,7 +3265,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteA(result)
 			gb.TickMCycle()
@@ -3282,7 +3282,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteB(result)
 			gb.TickMCycle()
@@ -3299,7 +3299,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteC(result)
 			gb.TickMCycle()
@@ -3316,7 +3316,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteD(result)
 			gb.TickMCycle()
@@ -3333,7 +3333,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteE(result)
 			gb.TickMCycle()
@@ -3350,7 +3350,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteH(result)
 			gb.TickMCycle()
@@ -3367,7 +3367,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteL(result)
 			gb.TickMCycle()
@@ -3390,7 +3390,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(result, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -3407,7 +3407,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteA(result)
 			gb.TickMCycle()
@@ -3424,7 +3424,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteB(result)
 			gb.TickMCycle()
@@ -3441,7 +3441,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteC(result)
 			gb.TickMCycle()
@@ -3458,7 +3458,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteD(result)
 			gb.TickMCycle()
@@ -3475,7 +3475,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteE(result)
 			gb.TickMCycle()
@@ -3492,7 +3492,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteH(result)
 			gb.TickMCycle()
@@ -3509,7 +3509,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteL(result)
 			gb.TickMCycle()
@@ -3532,7 +3532,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(result, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -3549,7 +3549,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteA(result)
 			gb.TickMCycle()
@@ -3566,7 +3566,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteB(result)
 			gb.TickMCycle()
@@ -3583,7 +3583,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteC(result)
 			gb.TickMCycle()
@@ -3600,7 +3600,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteD(result)
 			gb.TickMCycle()
@@ -3617,7 +3617,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteE(result)
 			gb.TickMCycle()
@@ -3634,7 +3634,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteH(result)
 			gb.TickMCycle()
@@ -3651,7 +3651,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteL(result)
 			gb.TickMCycle()
@@ -3674,7 +3674,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(result, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -3691,7 +3691,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteA(result)
 			gb.TickMCycle()
@@ -3708,7 +3708,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteB(result)
 			gb.TickMCycle()
@@ -3725,7 +3725,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteC(result)
 			gb.TickMCycle()
@@ -3742,7 +3742,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteD(result)
 			gb.TickMCycle()
@@ -3759,7 +3759,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteE(result)
 			gb.TickMCycle()
@@ -3776,7 +3776,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteH(result)
 			gb.TickMCycle()
@@ -3793,7 +3793,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteL(result)
 			gb.TickMCycle()
@@ -3815,7 +3815,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(result, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -3832,7 +3832,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteA(result)
 			gb.TickMCycle()
@@ -3849,7 +3849,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteB(result)
 			gb.TickMCycle()
@@ -3866,7 +3866,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteC(result)
 			gb.TickMCycle()
@@ -3883,7 +3883,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteD(result)
 			gb.TickMCycle()
@@ -3900,7 +3900,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteE(result)
 			gb.TickMCycle()
@@ -3917,7 +3917,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteH(result)
 			gb.TickMCycle()
@@ -3934,7 +3934,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteL(result)
 			gb.TickMCycle()
@@ -3956,7 +3956,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(result, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -3973,7 +3973,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteA(result)
 			gb.TickMCycle()
@@ -3990,7 +3990,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteB(result)
 			gb.TickMCycle()
@@ -4007,7 +4007,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteC(result)
 			gb.TickMCycle()
@@ -4024,7 +4024,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteD(result)
 			gb.TickMCycle()
@@ -4041,7 +4041,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteE(result)
 			gb.TickMCycle()
@@ -4058,7 +4058,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteH(result)
 			gb.TickMCycle()
@@ -4075,7 +4075,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteL(result)
 			gb.TickMCycle()
@@ -4097,7 +4097,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(result, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -4114,7 +4114,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteA(result)
 			gb.TickMCycle()
@@ -4131,7 +4131,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteB(result)
 			gb.TickMCycle()
@@ -4148,7 +4148,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteC(result)
 			gb.TickMCycle()
@@ -4165,7 +4165,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteD(result)
 			gb.TickMCycle()
@@ -4182,7 +4182,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteE(result)
 			gb.TickMCycle()
@@ -4199,7 +4199,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteH(result)
 			gb.TickMCycle()
@@ -4216,7 +4216,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteL(result)
 			gb.TickMCycle()
@@ -4238,7 +4238,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(result, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -4255,7 +4255,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.Reg.WriteA(result)
 			gb.TickMCycle()
@@ -4269,7 +4269,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x41: // BIT 0, C
@@ -4281,7 +4281,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x42: // BIT 0, D
@@ -4293,7 +4293,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x43: // BIT 0, E
@@ -4305,7 +4305,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x44: // BIT 0, H
@@ -4317,7 +4317,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x45: // BIT 0, L
@@ -4329,7 +4329,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x46: // BIT 0, [HL]
@@ -4345,7 +4345,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x47: // BIT 0, A
@@ -4357,7 +4357,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x48: // BIT 1, B
@@ -4369,7 +4369,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x49: // BIT 1, C
@@ -4381,7 +4381,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x4A: // BIT 1, D
@@ -4393,7 +4393,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x4B: // BIT 1, E
@@ -4405,7 +4405,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x4C: // BIT 1, H
@@ -4417,7 +4417,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x4D: // BIT 1, L
@@ -4429,7 +4429,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x4E: // BIT 1, [HL]
@@ -4445,7 +4445,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x4F: // BIT 1, A
@@ -4457,7 +4457,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x50: // BIT 2, B
@@ -4469,7 +4469,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x51: // BIT 2, C
@@ -4481,7 +4481,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x52: // BIT 2, D
@@ -4493,7 +4493,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x53: // BIT 2, E
@@ -4505,7 +4505,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x54: // BIT 2, H
@@ -4517,7 +4517,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x55: // BIT 2, L
@@ -4529,7 +4529,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x56: // BIT 2, [HL]
@@ -4545,7 +4545,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x57: // BIT 2, A
@@ -4557,7 +4557,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x58: // BIT 3, B
@@ -4569,7 +4569,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x59: // BIT 3, C
@@ -4581,7 +4581,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x5A: // BIT 3, D
@@ -4593,7 +4593,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x5B: // BIT 3, E
@@ -4605,7 +4605,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x5C: // BIT 3, H
@@ -4617,7 +4617,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x5D: // BIT 3, L
@@ -4629,7 +4629,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x5E: // BIT 3, [HL]
@@ -4645,7 +4645,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x5F: // BIT 3, A
@@ -4657,7 +4657,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x60: // BIT 4, B
@@ -4669,7 +4669,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x61: // BIT 4, C
@@ -4681,7 +4681,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x62: // BIT 4, D
@@ -4693,7 +4693,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x63: // BIT 4, E
@@ -4705,7 +4705,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x64: // BIT 4, H
@@ -4717,7 +4717,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x65: // BIT 4, L
@@ -4729,7 +4729,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x66: // BIT 4, [HL]
@@ -4745,7 +4745,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x67: // BIT 4, A
@@ -4757,7 +4757,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x68: // BIT 5, B
@@ -4769,7 +4769,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x69: // BIT 5, C
@@ -4781,7 +4781,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x6A: // BIT 5, D
@@ -4793,7 +4793,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x6B: // BIT 5, E
@@ -4805,7 +4805,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x6C: // BIT 5, H
@@ -4817,7 +4817,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x6D: // BIT 5, L
@@ -4829,7 +4829,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x6E: // BIT 5, [HL]
@@ -4845,7 +4845,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x6F: // BIT 5, A
@@ -4857,7 +4857,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x70: // BIT 6, B
@@ -4869,7 +4869,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x71: // BIT 6, C
@@ -4881,7 +4881,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x72: // BIT 6, D
@@ -4893,7 +4893,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x73: // BIT 6, E
@@ -4905,7 +4905,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x74: // BIT 6, H
@@ -4917,7 +4917,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x75: // BIT 6, L
@@ -4929,7 +4929,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x76: // BIT 6, [HL]
@@ -4945,7 +4945,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x77: // BIT 6, A
@@ -4957,7 +4957,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x78: // BIT 7, B
@@ -4969,7 +4969,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x79: // BIT 7, C
@@ -4981,7 +4981,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x7A: // BIT 7, D
@@ -4993,7 +4993,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x7B: // BIT 7, E
@@ -5005,7 +5005,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x7C: // BIT 7, H
@@ -5017,7 +5017,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x7D: // BIT 7, L
@@ -5029,7 +5029,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x7E: // BIT 7, [HL]
@@ -5045,7 +5045,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x7F: // BIT 7, A
@@ -5057,7 +5057,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x80: // RES 0, B
@@ -5067,7 +5067,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x81: // RES 0, C
@@ -5077,7 +5077,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x82: // RES 0, D
@@ -5087,7 +5087,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x83: // RES 0, E
@@ -5097,7 +5097,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x84: // RES 0, H
@@ -5107,7 +5107,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x85: // RES 0, L
@@ -5117,7 +5117,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x86: // RES 0, [HL]
@@ -5133,7 +5133,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -5145,7 +5145,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x88: // RES 1, B
@@ -5155,7 +5155,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x89: // RES 1, C
@@ -5165,7 +5165,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x8A: // RES 1, D
@@ -5175,7 +5175,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x8B: // RES 1, E
@@ -5185,7 +5185,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x8C: // RES 1, H
@@ -5195,7 +5195,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x8D: // RES 1, L
@@ -5205,7 +5205,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x8E: // RES 1, [HL]
@@ -5221,7 +5221,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -5233,7 +5233,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x90: // RES 2, B
@@ -5243,7 +5243,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x91: // RES 2, C
@@ -5253,7 +5253,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x92: // RES 2, D
@@ -5263,7 +5263,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x93: // RES 2, E
@@ -5273,7 +5273,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x94: // RES 2, H
@@ -5283,7 +5283,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x95: // RES 2, L
@@ -5293,7 +5293,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x96: // RES 2, [HL]
@@ -5309,7 +5309,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -5321,7 +5321,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x98: // RES 3, B
@@ -5331,7 +5331,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x99: // RES 3, C
@@ -5341,7 +5341,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x9A: // RES 3, D
@@ -5351,7 +5351,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x9B: // RES 3, E
@@ -5361,7 +5361,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x9C: // RES 3, H
@@ -5371,7 +5371,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x9D: // RES 3, L
@@ -5381,7 +5381,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0x9E: // RES 3, [HL]
@@ -5397,7 +5397,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -5409,7 +5409,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xA0: // RES 4, B
@@ -5419,7 +5419,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xA1: // RES 4, C
@@ -5429,7 +5429,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xA2: // RES 4, D
@@ -5439,7 +5439,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xA3: // RES 4, E
@@ -5449,7 +5449,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xA4: // RES 4, H
@@ -5459,7 +5459,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xA5: // RES 4, L
@@ -5469,7 +5469,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xA6: // RES 4, [HL]
@@ -5485,7 +5485,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -5497,7 +5497,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xA8: // RES 5, B
@@ -5507,7 +5507,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xA9: // RES 5, C
@@ -5517,7 +5517,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xAA: // RES 5, D
@@ -5527,7 +5527,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xAB: // RES 5, E
@@ -5537,7 +5537,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xAC: // RES 5, H
@@ -5547,7 +5547,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xAD: // RES 5, L
@@ -5557,7 +5557,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xAE: // RES 5, [HL]
@@ -5573,7 +5573,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -5585,7 +5585,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xB0: // RES 6, B
@@ -5595,7 +5595,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xB1: // RES 6, C
@@ -5605,7 +5605,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xB2: // RES 6, D
@@ -5615,7 +5615,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xB3: // RES 6, E
@@ -5625,7 +5625,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xB4: // RES 6, H
@@ -5635,7 +5635,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xB5: // RES 6, L
@@ -5645,7 +5645,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xB6: // RES 6, [HL]
@@ -5661,7 +5661,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -5673,7 +5673,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xB8: // RES 7, B
@@ -5683,7 +5683,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xB9: // RES 7, C
@@ -5693,7 +5693,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xBA: // RES 7, D
@@ -5703,7 +5703,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xBB: // RES 7, E
@@ -5713,7 +5713,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xBC: // RES 7, H
@@ -5723,7 +5723,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xBD: // RES 7, L
@@ -5733,7 +5733,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xBE: // RES 7, [HL]
@@ -5749,7 +5749,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -5761,7 +5761,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xC0: // SET 0, B
@@ -5771,7 +5771,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xC1: // SET 0, C
@@ -5781,7 +5781,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xC2: // SET 0, D
@@ -5791,7 +5791,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xC3: // SET 0, E
@@ -5801,7 +5801,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xC4: // SET 0, H
@@ -5811,7 +5811,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xC5: // SET 0, L
@@ -5821,7 +5821,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xC6: // SET 0, [HL]
@@ -5837,7 +5837,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -5849,7 +5849,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xC8: // SET 1, B
@@ -5859,7 +5859,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xC9: // SET 1, C
@@ -5869,7 +5869,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xCA: // SET 1, D
@@ -5879,7 +5879,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xCB: // SET 1, E
@@ -5889,7 +5889,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xCC: // SET 1, H
@@ -5899,7 +5899,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xCD: // SET 1, L
@@ -5909,7 +5909,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xCE: // SET 1, [HL]
@@ -5925,7 +5925,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -5937,7 +5937,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xD0: // SET 2, B
@@ -5947,7 +5947,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xD1: // SET 2, C
@@ -5957,7 +5957,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xD2: // SET 2, D
@@ -5967,7 +5967,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xD3: // SET 2, E
@@ -5977,7 +5977,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xD4: // SET 2, H
@@ -5987,7 +5987,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xD5: // SET 2, L
@@ -5997,7 +5997,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xD6: // SET 2, [HL]
@@ -6013,7 +6013,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -6025,7 +6025,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xD8: // SET 3, B
@@ -6035,7 +6035,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xD9: // SET 3, C
@@ -6045,7 +6045,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xDA: // SET 3, D
@@ -6055,7 +6055,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xDB: // SET 3, E
@@ -6065,7 +6065,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xDC: // SET 3, H
@@ -6075,7 +6075,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xDD: // SET 3, L
@@ -6085,7 +6085,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xDE: // SET 3, [HL]
@@ -6101,7 +6101,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -6113,7 +6113,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xE0: // SET 4, B
@@ -6123,7 +6123,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xE1: // SET 4, C
@@ -6133,7 +6133,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xE2: // SET 4, D
@@ -6143,7 +6143,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xE3: // SET 4, E
@@ -6153,7 +6153,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xE4: // SET 4, H
@@ -6163,7 +6163,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xE5: // SET 4, L
@@ -6173,7 +6173,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xE6: // SET 4, [HL]
@@ -6189,7 +6189,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -6201,7 +6201,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xE8: // SET 5, B
@@ -6211,7 +6211,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xE9: // SET 5, C
@@ -6221,7 +6221,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xEA: // SET 5, D
@@ -6231,7 +6231,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xEB: // SET 5, E
@@ -6241,7 +6241,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xEC: // SET 5, H
@@ -6251,7 +6251,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xED: // SET 5, L
@@ -6261,7 +6261,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xEE: // SET 5, [HL]
@@ -6277,7 +6277,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -6289,7 +6289,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xF0: // SET 6, B
@@ -6299,7 +6299,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xF1: // SET 6, C
@@ -6309,7 +6309,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xF2: // SET 6, D
@@ -6319,7 +6319,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xF3: // SET 6, E
@@ -6329,7 +6329,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xF4: // SET 6, H
@@ -6339,7 +6339,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xF5: // SET 6, L
@@ -6349,7 +6349,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xF6: // SET 6, [HL]
@@ -6365,7 +6365,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -6377,7 +6377,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xF8: // SET 7, B
@@ -6387,7 +6387,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xF9: // SET 7, C
@@ -6397,7 +6397,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xFA: // SET 7, D
@@ -6407,7 +6407,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xFB: // SET 7, E
@@ -6417,7 +6417,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xFC: // SET 7, H
@@ -6427,7 +6427,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xFD: // SET 7, L
@@ -6437,7 +6437,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		case 0xFE: // SET 7, [HL]
@@ -6453,7 +6453,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 
 			gb.WriteOnAddress(Z, gb.Reg.ReadHL())
 			gb.TickMCycle()
@@ -6465,7 +6465,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 
 		}
@@ -6473,12 +6473,12 @@ func (gb *GameBoy) ExecuteInstruction() {
 	case 0xCC: // CALL Z, n16
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		if gb.Reg.ReadZeroFlag() {
@@ -6493,32 +6493,32 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 			// M6
 			gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
-			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+			gb.WritePC(uint16(W)<<8 | uint16(Z))
 			gb.TickMCycle()
 
 			// M7/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		} else {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
 	case 0xCD: // CALL n16
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M4
@@ -6532,20 +6532,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		// M6
 		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
-		gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+		gb.WritePC(uint16(W)<<8 | uint16(Z))
 		gb.TickMCycle()
 
 		// M7/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xCE: // ADC A, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
@@ -6559,7 +6559,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xCF: // RST 0x08
@@ -6574,14 +6574,14 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		// M4
 		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
-		gb.Reg.WritePC(0x0008)
+		gb.WritePC(0x0008)
 		gb.TickMCycle()
 
 		// M5/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xD0: // RET NC
@@ -6599,21 +6599,21 @@ func (gb *GameBoy) ExecuteInstruction() {
 			gb.TickMCycle()
 
 			// M5
-			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+			gb.WritePC(uint16(W)<<8 | uint16(Z))
 			gb.TickMCycle()
 
 			// M6/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		} else {
 			// M3/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
@@ -6633,7 +6633,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteDE((uint16(W) << 8) | uint16(Z))
 		gb.TickMCycle()
@@ -6642,31 +6642,31 @@ func (gb *GameBoy) ExecuteInstruction() {
 		// absolute address is always read, even if no jump happens!
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		if !gb.Reg.ReadCarryFlag() { // NC condition is true
 			// M4
-			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+			gb.WritePC(uint16(W)<<8 | uint16(Z))
 			gb.TickMCycle()
 
 			// M5/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		} else {
 			// M4/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
@@ -6677,12 +6677,12 @@ func (gb *GameBoy) ExecuteInstruction() {
 	case 0xD4: // CALL NC, n16
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		if !gb.Reg.ReadCarryFlag() {
@@ -6697,20 +6697,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 			// M6
 			gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
-			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+			gb.WritePC(uint16(W)<<8 | uint16(Z))
 			gb.TickMCycle()
 
 			// M7/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		} else {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
@@ -6732,13 +6732,13 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xD6: // SUB A, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
@@ -6752,7 +6752,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xD7: // RST 0x10
@@ -6767,14 +6767,14 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		// M4
 		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
-		gb.Reg.WritePC(0x0010)
+		gb.WritePC(0x0010)
 		gb.TickMCycle()
 
 		// M5/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xD8: // RET C
@@ -6792,21 +6792,21 @@ func (gb *GameBoy) ExecuteInstruction() {
 			gb.TickMCycle()
 
 			// M5
-			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+			gb.WritePC(uint16(W)<<8 | uint16(Z))
 			gb.TickMCycle()
 
 			// M6/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		} else {
 			// M3/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
@@ -6820,7 +6820,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.IncreaseSP()
 		gb.TickMCycle()
 		// M4
-		gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+		gb.WritePC(uint16(W)<<8 | uint16(Z))
 		gb.Reg.IME = true
 		gb.TickMCycle()
 
@@ -6828,38 +6828,38 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xDA: // JP C, n16
 		// absolute address is always read, even if no jump happens!
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		if gb.Reg.ReadCarryFlag() { // C condition is true
 			// M4
-			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+			gb.WritePC(uint16(W)<<8 | uint16(Z))
 			gb.TickMCycle()
 
 			// M5/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		} else {
 			// M4/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
@@ -6870,12 +6870,12 @@ func (gb *GameBoy) ExecuteInstruction() {
 	case 0xDC:
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		if gb.Reg.ReadCarryFlag() {
@@ -6890,20 +6890,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 			// M6
 			gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
-			gb.Reg.WritePC(uint16(W)<<8 | uint16(Z))
+			gb.WritePC(uint16(W)<<8 | uint16(Z))
 			gb.TickMCycle()
 
 			// M7/M1
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		} else {
 			opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 			gb.Reg.IR = opcode
 
-			gb.Reg.IncreasePC()
+			gb.IncreasePC()
 			gb.TickMCycle()
 		}
 
@@ -6914,7 +6914,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 	case 0xDE: // SBC A, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
@@ -6928,7 +6928,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xDF: // RST 0x18
@@ -6943,20 +6943,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		// M4
 		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
-		gb.Reg.WritePC(0x0018)
+		gb.WritePC(0x0018)
 		gb.TickMCycle()
 
 		// M5/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xE0: // LDH (n), A
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
@@ -6967,7 +6967,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xE1: // POP HL
@@ -6986,7 +6986,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteHL((uint16(W) << 8) | uint16(Z))
 		gb.TickMCycle()
@@ -7000,7 +7000,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xE3: // invalid opcode
@@ -7029,13 +7029,13 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xE6: // AND A, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
@@ -7050,7 +7050,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xE7: // RST 0x20
@@ -7065,20 +7065,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		// M4
 		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
-		gb.Reg.WritePC(0x0020)
+		gb.WritePC(0x0020)
 		gb.TickMCycle()
 
 		// M5/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xE8: // ADD SP, e
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
@@ -7106,7 +7106,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteSP((uint16(result) << 8) | uint16(Z))
 		gb.TickMCycle()
@@ -7116,18 +7116,18 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadHL())
 		gb.Reg.IR = opcode
 
-		gb.Reg.WritePC(gb.Reg.ReadHL() + 1)
+		gb.WritePC(gb.Reg.ReadHL() + 1)
 		gb.TickMCycle()
 
 	case 0xEA: // LD (nn), A
 		// M2
 		Z := uint16(gb.ReadByAddress(gb.Reg.ReadPC()))
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := uint16(gb.ReadByAddress(gb.Reg.ReadPC()))
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M4
@@ -7138,7 +7138,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xEB: // invalid opcode
@@ -7156,7 +7156,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 	case 0xEE: // XOR A, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
@@ -7171,7 +7171,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xEF:
@@ -7186,20 +7186,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		// M4
 		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
-		gb.Reg.WritePC(0x0028)
+		gb.WritePC(0x0028)
 		gb.TickMCycle()
 
 		// M5/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xF0: // LDH A, [C]
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
@@ -7210,7 +7210,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.Reg.WriteA(Z)
 		gb.TickMCycle()
 
@@ -7229,7 +7229,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteAF((uint16(W) << 8) | uint16(Z))
 		gb.TickMCycle()
@@ -7243,7 +7243,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.Reg.WriteA(Z)
 		gb.TickMCycle()
 
@@ -7252,7 +7252,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		// EI instruction if any.
 		// M2/M1
 		gb.Reg.IR = gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.Reg.IME = false
 		interrupt = false
 		enableIMEAfterThis = false
@@ -7280,13 +7280,13 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xF6: // OR A, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3/M1
@@ -7301,7 +7301,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xF7: // RST 0x30
@@ -7316,20 +7316,20 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		// M4
 		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
-		gb.Reg.WritePC(0x0030)
+		gb.WritePC(0x0030)
 		gb.TickMCycle()
 
 		// M5/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xF8: // LD HL, SP+e
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
@@ -7355,7 +7355,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.Reg.WriteH(result)
 		gb.TickMCycle()
@@ -7369,18 +7369,18 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xFA: // LD A, (nn)
 		// M2
 		Z := uint16(gb.ReadByAddress(gb.Reg.ReadPC()))
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M3
 		W := uint16(gb.ReadByAddress(gb.Reg.ReadPC()))
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 		// M4
@@ -7391,7 +7391,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.ReadPC())
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.Reg.WriteA(value)
 		gb.TickMCycle()
 
@@ -7401,7 +7401,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 
 		gb.IMEEnablePending = true
 		gb.TickMCycle()
@@ -7417,7 +7417,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 	case 0xFE: // CP A, n8
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadPC())
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 		// M3/M1
 		result, halfCarry, carry := SubstractUnsigned8(gb.Reg.ReadA(), Z)
@@ -7429,7 +7429,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	case 0xFF: // RST 0x38
@@ -7444,14 +7444,14 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		// M4
 		gb.WriteOnAddress(uint8(gb.Reg.ReadPC()&0xFF), gb.Reg.ReadSP())
-		gb.Reg.WritePC(0x0038)
+		gb.WritePC(0x0038)
 		gb.TickMCycle()
 
 		// M5/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 		gb.TickMCycle()
 
 	}
@@ -7483,23 +7483,23 @@ func (gb *GameBoy) ExecuteInstruction() {
 		interrupts := gb.ReadInterruptFlag() & gb.ReadInterruptEnable()
 
 		if interrupts&0b1 == 1 { // INT 0x40, VBlank interrupt
-			gb.Reg.WritePC(0x0040)
+			gb.WritePC(0x0040)
 			gb.ResetVBlankInterruptFlag()
 
 		} else if interrupts&0b10 == 0b10 { // INT 0x48, STAT interrupt (LCD)
-			gb.Reg.WritePC(0x0048)
+			gb.WritePC(0x0048)
 			gb.ResetLCDInterruptFlag()
 
 		} else if interrupts&0b100 == 0b100 { // INT0x50, Timer interrupt
-			gb.Reg.WritePC(0x0050)
+			gb.WritePC(0x0050)
 			gb.ResetTimerInterruptFlag()
 
 		} else if interrupts&0b1000 == 0b1000 { // INT 0x58, Serial interrupt
-			gb.Reg.WritePC(0x0058)
+			gb.WritePC(0x0058)
 			gb.ResetSerialInterruptFlag()
 
 		} else if interrupts&0b10000 == 0b10000 { // INT 0x60, Joypad interrupt
-			gb.Reg.WritePC(0x0060)
+			gb.WritePC(0x0060)
 			gb.ResetJoypadInterruptFlag()
 		}
 
@@ -7510,7 +7510,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
-		gb.Reg.IncreasePC()
+		gb.IncreasePC()
 	}
 
 }
