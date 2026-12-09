@@ -72,7 +72,9 @@ type GameBoy struct {
 func NewGameBoy() GameBoy {
 	// mimick initial state of DMG after boot rom
 
-	gb := GameBoy{}
+	gb := GameBoy{
+		TestBuffer: &bytes.Buffer{},
+	}
 
 	gb.Reg.WriteA(0x01)
 	gb.Reg.SetZeroFlag(true)
