@@ -13,6 +13,7 @@ import (
 const MAIN_PAGE = "main-page"
 const MENU_PAGE = "menu-page"
 const IMPORT_BINARY_INSTRUCTIONS_PAGE = "import-bin-instructions-page"
+const LOAD_CARTRIDGE_PAGE = "load-cartridge-page"
 const INPUT_MEMORY_ADDRESS_PAGE = "memory-address-page"
 const SET_PROGRAM_COUNTER_MEMORY_ADDRESS_PAGE = "set-program-counter-at-memory-address-page"
 
@@ -24,15 +25,14 @@ type State struct {
 }
 
 type Tui struct {
-	app                          *tview.Application
-	pages                        *tview.Pages
-	gameboy                      *gameboy.GameBoy
-	state                        State
-	mainPage                     MainPage
-	menuPage                     MenuPage
-	importBinaryInstructionsPage ImportBinaryInstructionsPage
-	inputMemoryAddressPage       InputMemoryAddressPage
-	setProgramCounterPage        SetProgramCounterAtMemoryAddressPage
+	app                   *tview.Application
+	pages                 *tview.Pages
+	gameboy               *gameboy.GameBoy
+	state                 State
+	mainPage              MainPage
+	menuPage              MenuPage
+	loadCartridgePage     LoadCartridgePage
+	setProgramCounterPage SetProgramCounterAtMemoryAddressPage
 }
 
 func (tui *Tui) UpdateRAMView(includeInstructions bool) {
@@ -141,19 +141,15 @@ func NewTui(gb *gameboy.GameBoy) *Tui {
 	menuPage := createMenuPage(tui)
 	tui.menuPage = menuPage
 
-	importBinaryInstructionsPage := createImportBinaryPage(tui)
-	tui.importBinaryInstructionsPage = importBinaryInstructionsPage
-
-	inputMemoryAddressPage := createInputMemoryAddressPage(tui)
-	tui.inputMemoryAddressPage = inputMemoryAddressPage
+	loadCartridgePage := createLoadCartridgePage(tui)
+	tui.loadCartridgePage = loadCartridgePage
 
 	setProgramCounterPage := createSetProgramCounterAtMemoryAddress(tui)
 	tui.setProgramCounterPage = setProgramCounterPage
 
 	pages.AddPage(MAIN_PAGE, mainPage.page, true, true)
 	pages.AddPage(MENU_PAGE, menuPage.page, true, false)
-	pages.AddPage(IMPORT_BINARY_INSTRUCTIONS_PAGE, importBinaryInstructionsPage.page, true, false)
-	pages.AddPage(INPUT_MEMORY_ADDRESS_PAGE, inputMemoryAddressPage.page, true, false)
+	pages.AddPage(LOAD_CARTRIDGE_PAGE, loadCartridgePage.page, true, false)
 	pages.AddPage(SET_PROGRAM_COUNTER_MEMORY_ADDRESS_PAGE, setProgramCounterPage.page, true, false)
 
 	tui.UpdateRAMView(false)

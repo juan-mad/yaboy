@@ -7,7 +7,6 @@ import (
 
 type MainPage struct {
 	page        *tview.Flex
-	readingBox  *tview.TextView
 	infoBox     *tview.TextView
 	logBox      *tview.TextView
 	registerBox *tview.Flex
@@ -21,22 +20,6 @@ func createMainPage(tui *Tui) MainPage {
 	var informationText = `Press (m) to open the action menu.`
 
 	var infoCol = tview.NewFlex().SetDirection(tview.FlexRow)
-	var readingBox = tview.NewTextView().
-		SetDynamicColors(true).
-		SetRegions(true).
-		SetWordWrap(true)
-
-	var logBox = tview.NewTextView()
-	logBox.SetBorder(true)
-
-	var infoBox = tview.NewTextView().SetText(informationText)
-	readingBox.SetBorder(true)
-	infoBox.SetBorder(true)
-	infoCol.AddItem(readingBox, 0, 7, false)
-	infoCol.AddItem(logBox, 0, 1, false)
-	infoCol.AddItem(infoBox, 0, 1, false)
-
-	var memCol = tview.NewFlex().SetDirection(tview.FlexRow)
 
 	// Registers
 	registerBox := tview.NewFlex().SetDirection(tview.FlexRow)
@@ -45,6 +28,18 @@ func createMainPage(tui *Tui) MainPage {
 	tab2 := tview.NewTable()
 
 	registerBox.AddItem(tab1, 0, 2, false).AddItem(tab2, 0, 1, false)
+
+	var logBox = tview.NewTextView()
+	logBox.SetBorder(true)
+
+	var infoBox = tview.NewTextView().SetText(informationText)
+	infoBox.SetBorder(true)
+
+	infoCol.AddItem(registerBox, 0, 8, false)
+	infoCol.AddItem(logBox, 0, 1, false)
+	infoCol.AddItem(infoBox, 0, 1, false)
+
+	var memCol = tview.NewFlex().SetDirection(tview.FlexRow)
 
 	ramView := tview.NewTextView().
 		SetDynamicColors(true).
@@ -55,14 +50,13 @@ func createMainPage(tui *Tui) MainPage {
 		})
 	ramView.SetBorder(true)
 
-	memCol.AddItem(registerBox, 0, 1, false).AddItem(ramView, 0, 2, false)
+	memCol.AddItem(ramView, 0, 1, false)
 
 	page.AddItem(infoCol, 0, 1, false)
 	page.AddItem(memCol, 0, 1, false)
 
 	mainPage := MainPage{
 		page:        page,
-		readingBox:  readingBox,
 		infoBox:     infoBox,
 		registerBox: registerBox,
 		tab1:        tab1,
@@ -97,11 +91,9 @@ func createMainPage(tui *Tui) MainPage {
 			// 	ramView.Highlight("123")
 
 		case 'x':
-			if tui.state.importedInstructions {
-				tui.gameboy.ExecuteInstruction()
-				tui.UpdateRAMView(true)
-				tui.UpdateRegisterTables()
-			}
+			tui.gameboy.ExecuteInstruction()
+			tui.UpdateRAMView(true)
+			tui.UpdateRegisterTables()
 		}
 
 		return event

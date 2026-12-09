@@ -45,11 +45,11 @@ func createMenuPage(tui *Tui) MenuPage {
 
 		switch r := event.Rune(); r {
 		case 'f':
-			tui.importBinaryInstructionsPage.inputBox.SetText("")
-			tui.pages.ShowPage(IMPORT_BINARY_INSTRUCTIONS_PAGE).SendToFront(IMPORT_BINARY_INSTRUCTIONS_PAGE)
+			tui.loadCartridgePage.inputBox.SetText("")
+			tui.pages.ShowPage(LOAD_CARTRIDGE_PAGE).SendToFront(LOAD_CARTRIDGE_PAGE)
 			tui.pages.HidePage(MENU_PAGE)
 			tui.state.menuOpen = false
-			tui.app.SetFocus(tui.importBinaryInstructionsPage.inputBox)
+			tui.app.SetFocus(tui.loadCartridgePage.inputBox)
 		case 's':
 			tui.setProgramCounterPage.inputBox.SetText("")
 			tui.pages.ShowPage(SET_PROGRAM_COUNTER_MEMORY_ADDRESS_PAGE).SendToFront(SET_PROGRAM_COUNTER_MEMORY_ADDRESS_PAGE)
@@ -60,24 +60,14 @@ func createMenuPage(tui *Tui) MenuPage {
 			tui.state.menuOpen = false
 			tui.pages.HidePage(MENU_PAGE)
 			tui.app.SetFocus(*tui.state.previousFocus)
-		case 'l':
-			if tui.state.importedInstructions {
-				tui.inputMemoryAddressPage.inputBox.SetText("")
-				tui.pages.ShowPage(INPUT_MEMORY_ADDRESS_PAGE).SendToFront(INPUT_MEMORY_ADDRESS_PAGE)
-				tui.pages.HidePage(MENU_PAGE)
-				tui.state.menuOpen = false
-				tui.app.SetFocus(tui.inputMemoryAddressPage.inputBox)
-			}
 		case 'x':
-			if tui.state.importedInstructions {
-				tui.gameboy.ExecuteInstruction()
-				tui.pages.ShowPage(MAIN_PAGE).SendToFront(MAIN_PAGE)
-				tui.pages.HidePage(MENU_PAGE)
-				tui.state.menuOpen = false
-				tui.app.SetFocus(*tui.state.previousFocus)
-				tui.UpdateRAMView(true)
-				tui.UpdateRegisterTables()
-			}
+			tui.gameboy.ExecuteInstruction()
+			tui.pages.ShowPage(MAIN_PAGE).SendToFront(MAIN_PAGE)
+			tui.pages.HidePage(MENU_PAGE)
+			tui.state.menuOpen = false
+			tui.app.SetFocus(*tui.state.previousFocus)
+			tui.UpdateRAMView(true)
+			tui.UpdateRegisterTables()
 		}
 		return event
 	})
