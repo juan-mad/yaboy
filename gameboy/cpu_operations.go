@@ -80,7 +80,7 @@ func (r CPURegisters) ReadAF() uint16 {
 }
 
 func (r *CPURegisters) WriteAF(bb uint16) {
-	r.AF = bb
+	r.AF = bb & 0xFFF0
 }
 
 func (r CPURegisters) ReadBC() uint16 {
