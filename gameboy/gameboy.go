@@ -67,6 +67,7 @@ type GameBoy struct {
 	previousTIMASignal   bool
 	TestBuffer           *bytes.Buffer
 	PreviousPC           uint16
+	IsHalted bool
 }
 
 func NewGameBoy() GameBoy {
