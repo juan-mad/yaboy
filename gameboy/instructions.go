@@ -1218,67 +1218,67 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.Reg.WriteB(gb.Reg.ReadA())
 		gb.TickMCycle()
 
-	case 0x48: // LD A, B
+	case 0x48: // LD C, B
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteA(gb.Reg.ReadB())
+		gb.Reg.WriteC(gb.Reg.ReadB())
 		gb.TickMCycle()
 
-	case 0x49: // LD A, C
+	case 0x49: // LD C, C
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteA(gb.Reg.ReadC())
+		gb.Reg.WriteC(gb.Reg.ReadC())
 		gb.TickMCycle()
 
-	case 0x4A: // LD A, D
+	case 0x4A: // LD C, D
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteA(gb.Reg.ReadD())
+		gb.Reg.WriteC(gb.Reg.ReadD())
 		gb.TickMCycle()
 
-	case 0x4B: // LD A, E
+	case 0x4B: // LD C, E
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteA(gb.Reg.ReadE())
+		gb.Reg.WriteC(gb.Reg.ReadE())
 		gb.TickMCycle()
 
-	case 0x4C: // LD A, H
+	case 0x4C: // LD C, H
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteA(gb.Reg.ReadH())
+		gb.Reg.WriteC(gb.Reg.ReadH())
 		gb.TickMCycle()
 
-	case 0x4D: // LD A, L
+	case 0x4D: // LD C, L
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteA(gb.Reg.ReadL())
+		gb.Reg.WriteC(gb.Reg.ReadL())
 		gb.TickMCycle()
 
-	case 0x4E: // LD A, B
+	case 0x4E: // LD C, HL
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadHL())
 		gb.TickMCycle()
@@ -1289,17 +1289,17 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteA(Z)
+		gb.Reg.WriteC(Z)
 		gb.TickMCycle()
 
-	case 0x4F: //  LD A, A
+	case 0x4F: //  LD C, A
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteA(gb.Reg.ReadA())
+		gb.Reg.WriteC(gb.Reg.ReadA())
 		gb.TickMCycle()
 
 	case 0x50: // LD D, B
@@ -1726,67 +1726,67 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.IncreasePC()
 		gb.TickMCycle()
 
-	case 0x78: // LD L, B
+	case 0x78: // LD A, B
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteL(gb.Reg.ReadB())
+		gb.Reg.WriteA(gb.Reg.ReadB())
 		gb.TickMCycle()
 
-	case 0x79: // LD L, C
+	case 0x79: // LD A, C
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteL(gb.Reg.ReadC())
+		gb.Reg.WriteA(gb.Reg.ReadC())
 		gb.TickMCycle()
 
-	case 0x7A: // LD L, D
+	case 0x7A: // LD A, D
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteL(gb.Reg.ReadD())
+		gb.Reg.WriteA(gb.Reg.ReadD())
 		gb.TickMCycle()
 
-	case 0x7B: // LD L, E
+	case 0x7B: // LD A, E
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteL(gb.Reg.ReadE())
+		gb.Reg.WriteA(gb.Reg.ReadE())
 		gb.TickMCycle()
 
-	case 0x7C: // LD L, H
+	case 0x7C: // LD A, H
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteL(gb.Reg.ReadH())
+		gb.Reg.WriteA(gb.Reg.ReadH())
 		gb.TickMCycle()
 
-	case 0x7D: // LD L, L
+	case 0x7D: // LD A, L
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteL(gb.Reg.ReadL())
+		gb.Reg.WriteA(gb.Reg.ReadL())
 		gb.TickMCycle()
 
-	case 0x7E: // LD L, B
+	case 0x7E: // LD A, [HL]
 		// M2
 		Z := gb.ReadByAddress(gb.Reg.ReadHL())
 		gb.TickMCycle()
@@ -1797,17 +1797,17 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteL(Z)
+		gb.Reg.WriteA(Z)
 		gb.TickMCycle()
 
-	case 0x7F: // LD L, A
+	case 0x7F: // LD A, A
 		// M2/M1
 		opcode, interrupt = gb.FetchCycle(gb.Reg.PC)
 		gb.Reg.IR = opcode
 
 		gb.IncreasePC()
 
-		gb.Reg.WriteL(gb.Reg.ReadA())
+		gb.Reg.WriteA(gb.Reg.ReadA())
 		gb.TickMCycle()
 
 	case 0x80: // ADD A, B
