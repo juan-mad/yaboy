@@ -32,7 +32,7 @@ func (gb *GameBoy) WriteOnAddress(value uint8, addr uint16) {
 	switch addr {
 	case DIVRegister:
 		gb.RAM[addr] = 0
-		gb.Timer.systemClock = 0
+		gb.Timer.SystemClock = 0
 		gb.HandleTIMARegister()
 		return
 	case TIMARegister:

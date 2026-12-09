@@ -7332,7 +7332,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M3
-		result, halfCarry, carry := AddUnsigned8(uint8(gb.Reg.ReadSP() & 0xFF), Z)
+		result, halfCarry, carry := AddUnsigned8(uint8(gb.Reg.ReadSP()&0xFF), Z)
 
 		gb.Reg.WriteL(result)
 

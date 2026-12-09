@@ -114,6 +114,7 @@ func (tui *Tui) UpdateRegisterTables() {
 	ir := tui.gameboy.Reg.IR
 	ie := tui.gameboy.ReadInterruptEnable()
 	iflag := tui.gameboy.ReadInterruptFlag()
+	clock := tui.gameboy.Timer.SystemClock
 	tui.mainPage.tab2.SetCell(0, 0, tview.NewTableCell(fmt.Sprintf("SP  %016b  %#04x", sp, sp)).SetAlign(tview.AlignCenter).SetExpansion(1))
 	// SetBackgroundColor(tcell.NewHexColor((0x27 << 16) | (0xBE << 8) | 0xF5))
 
@@ -125,6 +126,7 @@ func (tui *Tui) UpdateRegisterTables() {
 	tui.mainPage.tab2.SetCell(1, 1, tview.NewTableCell(fmt.Sprintf("IF  %08b", iflag)).SetAlign(tview.AlignCenter).SetExpansion(1))
 
 	tui.mainPage.tab2.SetCell(2, 0, tview.NewTableCell(fmt.Sprintf("IR  %08b  %#02x", ir, ir)).SetAlign(tview.AlignCenter).SetExpansion(1))
+	tui.mainPage.tab2.SetCell(3, 0, tview.NewTableCell(fmt.Sprintf("Clock: %d", clock)).SetAlign(tview.AlignCenter).SetExpansion(1))
 
 }
 

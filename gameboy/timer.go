@@ -1,12 +1,12 @@
 package gameboy
 
 type Timer struct {
-	systemClock uint64
+	SystemClock uint64
 }
 
 // Adds to the internal clock the equivalent of an MCycle, that is, 4 TCycles
 func (t *Timer) tickMCycle() {
-	t.systemClock = t.systemClock + 4
+	t.SystemClock = t.SystemClock + 4
 }
 
 // Returns the AND gate of TAC Enable and the selected bit of the
@@ -23,7 +23,7 @@ func (gb *GameBoy) GetTACDIVSignal() bool {
 	// 0x10 -> 5th biy
 	// 0x11 -> 7th bit
 	selectedBit := [4]uint{9, 3, 5, 7}[TAC&3]
-	bitValue := (uint16(gb.Timer.systemClock)>>selectedBit)&1 != 0
+	bitValue := (uint16(gb.Timer.SystemClock)>>selectedBit)&1 != 0
 
 	// Return the AND gate of these two values
 	return bitValue && TACEnable
@@ -59,7 +59,7 @@ func (gb *GameBoy) TickMCycle() {
 	// TIMER AND DIVIDER REGISTER LOGIC
 	// Increase system clock
 	gb.Timer.tickMCycle()
-	gb.RAM[DIVRegister] = uint8(gb.Timer.systemClock >> 8)
+	gb.RAM[DIVRegister] = uint8(gb.Timer.SystemClock >> 8)
 	gb.HandleTIMARegister()
 
 	// Update TIMA register update stage state
