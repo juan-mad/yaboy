@@ -5,6 +5,6 @@ type Timer struct {
 }
 
 // Adds to the internal clock the equivalent of an MCycle, that is, 4 TCycles
-func (t Timer) tickMCycle() {
+func (t *Timer) tickMCycle() {
 	t.systemClock = t.systemClock + 4
 }

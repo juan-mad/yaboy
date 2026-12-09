@@ -156,7 +156,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		target := (uint16(W) << 8) | uint16(Z)
 
 		// M4
-		gb.WriteOnAddress(byte(gb.Reg.ReadSP()&0xF), target)
+		gb.WriteOnAddress(byte(gb.Reg.ReadSP()&0xFF), target)
 		target = target + 1
 		gb.TickMCycle()
 
@@ -211,7 +211,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 	case 0x0B: // DEC BC
 		// M2
-		gb.Reg.WriteBC(gb.Reg.ReadBC() + 1)
+		gb.Reg.WriteBC(gb.Reg.ReadBC() - 1)
 		gb.TickMCycle()
 
 		// M3/M1
@@ -459,7 +459,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 	case 0x1B: // DEC DE
 		// M2
-		gb.Reg.WriteDE(gb.Reg.ReadDE() + 1)
+		gb.Reg.WriteDE(gb.Reg.ReadDE() - 1)
 		gb.TickMCycle()
 
 		// M3/M1
@@ -772,7 +772,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 	case 0x2B: // DEC HL
 		// M2
-		gb.Reg.WriteHL(gb.Reg.ReadHL() + 1)
+		gb.Reg.WriteHL(gb.Reg.ReadHL() - 1)
 		gb.TickMCycle()
 
 		// M3/M1
@@ -1069,7 +1069,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 	case 0x3B: // DEC SP
 		// M2
-		gb.Reg.WriteSP(gb.Reg.ReadSP() + 1)
+		gb.Reg.WriteSP(gb.Reg.ReadSP() - 1)
 		gb.TickMCycle()
 
 		// M3/M1
@@ -2975,7 +2975,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M3
-		gb.WriteOnAddress(byte(gb.Reg.ReadBC()&0xF), gb.Reg.ReadSP())
+		gb.WriteOnAddress(byte(gb.Reg.ReadBC()&0xFF), gb.Reg.ReadSP())
 		gb.Reg.DecreaseSP()
 		gb.TickMCycle()
 
@@ -6720,7 +6720,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M3
-		gb.WriteOnAddress(byte(gb.Reg.ReadDE()&0xF), gb.Reg.ReadSP())
+		gb.WriteOnAddress(byte(gb.Reg.ReadDE()&0xFF), gb.Reg.ReadSP())
 		gb.Reg.DecreaseSP()
 		gb.TickMCycle()
 
@@ -6960,7 +6960,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M3
-		gb.WriteOnAddress(gb.Reg.ReadA(), 0xFFFF|uint16(Z))
+		gb.WriteOnAddress(gb.Reg.ReadA(), 0xFF00|uint16(Z))
 		gb.TickMCycle()
 
 		// M4/M1
@@ -7017,7 +7017,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M3
-		gb.WriteOnAddress(byte(gb.Reg.ReadHL()&0xF), gb.Reg.ReadSP())
+		gb.WriteOnAddress(byte(gb.Reg.ReadHL()&0xFF), gb.Reg.ReadSP())
 		gb.Reg.DecreaseSP()
 		gb.TickMCycle()
 
@@ -7083,8 +7083,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		// M3
 		sp_value := gb.Reg.ReadSP()
-		result, halfCarry, carry := AddUnsigned8(uint8(sp_value&0xFF), Z)
-		Z = result
+		lowResult, halfCarry, carry := AddUnsigned8(uint8(sp_value&0xFF), Z)
 
 		gb.Reg.SetZeroFlag(false)
 		gb.Reg.SetSubstractionFlag(false)
@@ -7093,7 +7092,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M4
-		result = uint8(sp_value >> 8) // MSB
+		result := uint8(sp_value >> 8) // MSB
 		if (Z >> 7) == 0b1 {
 			result = result + 0xFF
 		}
@@ -7108,7 +7107,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 
 		gb.Reg.IncreasePC()
 
-		gb.Reg.WriteSP((uint16(result) << 8) | uint16(Z))
+		gb.Reg.WriteSP((uint16(result) << 8) | uint16(lowResult))
 		gb.TickMCycle()
 
 	case 0xE9:
@@ -7268,7 +7267,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M3
-		gb.WriteOnAddress(byte(gb.Reg.ReadAF()&0xF), gb.Reg.ReadSP())
+		gb.WriteOnAddress(byte(gb.Reg.ReadAF()&0xFF), gb.Reg.ReadSP())
 		gb.Reg.DecreaseSP()
 		gb.TickMCycle()
 
@@ -7333,7 +7332,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M3
-		result, halfCarry, carry := AddUnsigned8(uint8(gb.Reg.ReadSP()>>8), Z)
+		result, halfCarry, carry := AddUnsigned8(uint8(gb.Reg.ReadSP() & 0xFF), Z)
 
 		gb.Reg.WriteL(result)
 
@@ -7344,7 +7343,7 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M4/M1
-		result = uint8(gb.Reg.ReadHL())
+		result = uint8(gb.Reg.ReadSP() >> 8)
 		if (Z >> 7) == 0b1 {
 			result = result + 0xFF
 		}

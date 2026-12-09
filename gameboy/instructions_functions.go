@@ -124,7 +124,7 @@ func ClearBit(a, position uint8) uint8 {
 	case 1:
 		return a & 0b11111101
 	case 2:
-		return a & 0b11111010
+		return a & 0b11111011
 	case 3:
 		return a & 0b11110111
 	case 4:
