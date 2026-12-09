@@ -2975,12 +2975,12 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M3
-		gb.WriteOnAddress(byte(gb.Reg.ReadBC()&0xFF), gb.Reg.ReadSP())
+		gb.WriteOnAddress(byte(gb.Reg.ReadBC()>>8), gb.Reg.ReadSP())
 		gb.Reg.DecreaseSP()
 		gb.TickMCycle()
 
 		// M4
-		gb.WriteOnAddress(byte(gb.Reg.ReadBC()>>8), gb.Reg.ReadSP())
+		gb.WriteOnAddress(byte(gb.Reg.ReadBC()&0xFF), gb.Reg.ReadSP())
 		gb.TickMCycle()
 
 		// M5/M1
@@ -6720,12 +6720,12 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M3
-		gb.WriteOnAddress(byte(gb.Reg.ReadDE()&0xFF), gb.Reg.ReadSP())
+		gb.WriteOnAddress(byte(gb.Reg.ReadDE()>>8), gb.Reg.ReadSP())
 		gb.Reg.DecreaseSP()
 		gb.TickMCycle()
 
 		// M4
-		gb.WriteOnAddress(byte(gb.Reg.ReadDE()>>8), gb.Reg.ReadSP())
+		gb.WriteOnAddress(byte(gb.Reg.ReadDE()&0xFF), gb.Reg.ReadSP())
 		gb.TickMCycle()
 
 		// M5/M1
@@ -7017,12 +7017,12 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M3
-		gb.WriteOnAddress(byte(gb.Reg.ReadHL()&0xFF), gb.Reg.ReadSP())
+		gb.WriteOnAddress(byte(gb.Reg.ReadHL()>>8), gb.Reg.ReadSP())
 		gb.Reg.DecreaseSP()
 		gb.TickMCycle()
 
 		// M4
-		gb.WriteOnAddress(byte(gb.Reg.ReadHL()>>8), gb.Reg.ReadSP())
+		gb.WriteOnAddress(byte(gb.Reg.ReadHL()&0xFF), gb.Reg.ReadSP())
 		gb.TickMCycle()
 
 		// M5/M1
@@ -7267,12 +7267,12 @@ func (gb *GameBoy) ExecuteInstruction() {
 		gb.TickMCycle()
 
 		// M3
-		gb.WriteOnAddress(byte(gb.Reg.ReadAF()&0xFF), gb.Reg.ReadSP())
+		gb.WriteOnAddress(byte(gb.Reg.ReadAF()>>8), gb.Reg.ReadSP())
 		gb.Reg.DecreaseSP()
 		gb.TickMCycle()
 
 		// M4
-		gb.WriteOnAddress(byte(gb.Reg.ReadAF()>>8), gb.Reg.ReadSP())
+		gb.WriteOnAddress(byte(gb.Reg.ReadAF()&0xFF), gb.Reg.ReadSP())
 		gb.TickMCycle()
 
 		// M5/M1
