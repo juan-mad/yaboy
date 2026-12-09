@@ -284,7 +284,6 @@ func NewGameBoy() GameBoy {
 	gb.Reg.WritePC(0x0100)
 	gb.Reg.WriteSP(0xFFFE)
 
-
 	gb.RAM[JOYPRegister] = 0xCF
 	gb.RAM[SBRegister] = 0x00
 	gb.RAM[SCRegister] = 0x7E
