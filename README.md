@@ -2,15 +2,12 @@
 It is Yet Another Game Boy emulator
 
 # Done so far
- - Compiler of instructions into the corresponding instruction bytes
- - Decompiler of ROMs or general binary files into an instruction file
+ - Compiler, decompiler of binary instructions.
+ - All CPU instructions (except STOP) implemented.
+ - Clock, timers, machine cycles.
+ - Passed almost all of [Blargg's CPU tests](blargg.md).
+ - Basic, first version of TUI debugger.
 
 # Next steps
- - Simulate RAM memory, registries, etc.
- - CLI tool that can:
-    - Inspect a specific registry or address in memory
-    - Execute an instruction
-    - Have in mind that this could work as a debugger
- - Execute instruction by instruction a ROM, taking into account the cycles
-    - Control via CLI each cycle
-
+ - Implement different cartridge types (variable ROM, RAM, etc)
+ - Implement graphics
